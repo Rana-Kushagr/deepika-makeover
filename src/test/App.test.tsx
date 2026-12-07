@@ -30,18 +30,21 @@ describe('Deepika Makeover web application', () => {
       }),
     ).toBeInTheDocument();
 
+    expect(screen.queryByRole('link', { name: /^standards$/i })).not.toBeInTheDocument();
+
     // Studio Standards hairline strip
     expect(screen.getByText('Freshly Sanitized Brushes Per Client')).toBeInTheDocument();
     expect(screen.getByText('Dermatologist-Tested Pro Kits')).toBeInTheDocument();
     expect(screen.getByText('On-Venue Travel Across Delhi NCR')).toBeInTheDocument();
 
-    // 2D SVG Makeup Vanity & Undertone Preview interactions (no WebGL badge)
+    // 2D SVG Makeup Vanity & Undertone Preview interactions (no WebGL badge or raw hex)
     expect(screen.queryByText(/webgl unavailable/i)).not.toBeInTheDocument();
     expect(screen.getByRole('img', { name: /interactive 2d makeup vanity/i })).toBeInTheDocument();
     const richCaramelBtn = screen.getByRole('button', { name: /rich caramel/i });
     await user.click(richCaramelBtn);
     expect(richCaramelBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/Rich Caramel \(#8D593E\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rich Caramel skin tones glow with deep rosewood-crimson/i)).toBeInTheDocument();
+    expect(screen.queryByText(/#[0-9a-f]{3,6}/i)).not.toBeInTheDocument();
 
     const luminousButton = screen.getByRole('button', { name: /luminous dew/i });
     await user.click(luminousButton);

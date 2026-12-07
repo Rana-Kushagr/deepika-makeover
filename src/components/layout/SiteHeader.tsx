@@ -36,6 +36,16 @@ export function SiteHeader() {
       routeKey,
     }));
 
+  const handlePrepLinkClick = () => {
+    closeMenu();
+    if (location.pathname === '/') {
+      const target = document.getElementById('prep-planner');
+      if (target && typeof target.scrollIntoView === 'function') {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
+
   return (
     <header className="site-header">
       <a className="skip-link" href="#main-content">
@@ -68,18 +78,13 @@ export function SiteHeader() {
           >
             Services
           </NavLink>
-          <NavLink
-            to="/booking"
-            className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
+          <Link
+            to="/#prep-planner"
+            onClick={handlePrepLinkClick}
+            className={`nav-link ${location.pathname === '/' && location.hash === '#prep-planner' ? 'is-active' : ''}`}
           >
-            Look Plan
-          </NavLink>
-          <NavLink
-            to="/accessibility"
-            className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
-          >
-            Standards
-          </NavLink>
+            Prep Planner
+          </Link>
         </nav>
 
         <div className="header-actions">
@@ -119,19 +124,19 @@ export function SiteHeader() {
             >
               All Makeup Services
             </NavLink>
+            <Link
+              to="/#prep-planner"
+              onClick={handlePrepLinkClick}
+              className={`mobile-nav-link ${location.pathname === '/' && location.hash === '#prep-planner' ? 'is-active' : ''}`}
+            >
+              Prep Planner
+            </Link>
             <NavLink
               to="/booking"
               onClick={closeMenu}
               className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}
             >
               Plan Your Look
-            </NavLink>
-            <NavLink
-              to="/privacy"
-              onClick={closeMenu}
-              className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}
-            >
-              Privacy &amp; Compliance
             </NavLink>
           </div>
         </nav>

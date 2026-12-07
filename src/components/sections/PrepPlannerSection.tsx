@@ -52,7 +52,7 @@ export function PrepPlannerSection() {
   };
 
   return (
-    <section className="section-band prep-planner-band" aria-labelledby="prep-planner-heading">
+    <section id="prep-planner" className="section-band prep-planner-band" aria-labelledby="prep-planner-heading">
       <div className="container">
         <div className="prep-planner-header">
           <div>

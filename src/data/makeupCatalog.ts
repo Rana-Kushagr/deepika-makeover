@@ -25,7 +25,7 @@ export const SKIN_UNDERTONES: readonly SkinUndertone[] = [
     shadowHex: '#C2906B',
     textOnTone: '#23191B',
     guidance:
-      'Warm Golden (#D8A984) pairs naturally with rosewood rouges, soft amber golds, and peach neutralizers without grey cast.',
+      'Warm Golden skin tones pair naturally with rosewood rouges, soft amber golds, and peach neutralizers without grey cast.',
   },
   {
     id: 'neutral-wheat',
@@ -34,7 +34,7 @@ export const SKIN_UNDERTONES: readonly SkinUndertone[] = [
     shadowHex: '#B27C5A',
     textOnTone: '#23191B',
     guidance:
-      'Neutral Wheat (#C99472) balances both velvet rosewood tones and burnished bronze smoothly across daylight or ballroom light.',
+      'Neutral Wheat skin tones balance both velvet rosewood tones and burnished bronze smoothly across daylight or ballroom light.',
   },
   {
     id: 'rich-caramel',
@@ -43,7 +43,7 @@ export const SKIN_UNDERTONES: readonly SkinUndertone[] = [
     shadowHex: '#73452E',
     textOnTone: '#FAF6F2',
     guidance:
-      'Rich Caramel (#8D593E) glows with deep rosewood-crimson, spiced copper lids, mulberry velvet lips, and true-depth contour.',
+      'Rich Caramel skin tones glow with deep rosewood-crimson, spiced copper lids, mulberry velvet lips, and true-depth contour.',
   },
 ];
 
