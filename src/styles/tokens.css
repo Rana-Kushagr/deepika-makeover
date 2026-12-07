@@ -1,0 +1,107 @@
+:root {
+  /* Multi-tone Atelier Surface System */
+  --color-canvas: #fbf9f5;
+  --color-surface: #ffffff;
+  --color-surface-ivory: #f4f0ea;
+  --color-surface-sand: #eae2d6;
+  --color-surface-sage: #eef2ec;
+  --color-surface-ink: #2a2421;
+  --color-surface-plum: #382328;
+
+  /* Text Hierarchy (WCAG 2.2 AA/AAA verified pairings) */
+  --color-text-primary: #2a2421;
+  --color-text-secondary: #574d47;
+  --color-text-muted: #695d56;
+  --color-text-on-dark: #fbf9f5;
+  --color-text-muted-on-dark: #d9cebf;
+  --color-text-gold-on-dark: #e2cca8;
+
+  /* Brand & Semantic Accents */
+  --color-primary: #843e31;
+  --color-primary-hover: #6b2f24;
+  --color-primary-pressed: #54231a;
+  --color-on-primary: #fbf9f5;
+  --color-primary-subtle: #f6e9e6;
+
+  --color-accent-terracotta: #9e4f40;
+  --color-accent-brass: #8c734b;
+  --color-accent-sage: #3b5241;
+
+  /* Structural Borders */
+  --color-border: #ddd3c6;
+  --color-border-strong: #b5a695;
+  --color-border-dark: #4a3e39;
+
+  /* Semantic Status Tokens */
+  --color-success: #237448;
+  --color-success-subtle: #e7f4eb;
+  --color-warning: #7d4e00;
+  --color-warning-subtle: #fff3d8;
+  --color-danger: #b42318;
+  --color-danger-subtle: #fdeae8;
+  --color-info: #245a9a;
+  --color-info-subtle: #e9f1fb;
+
+  /* Focus Ring */
+  --color-focus-ring: #843e31;
+  --color-focus-ring-dark: #e2cca8;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-xs-lh: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-sm-lh: 1.375rem;
+  --text-base: 1rem;
+  --text-base-lh: 1.6rem;
+  --text-lg: 1.125rem;
+  --text-lg-lh: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl-lh: 1.75rem;
+  --text-2xl: 1.625rem;
+  --text-2xl-lh: 2.125rem;
+  --text-3xl: clamp(1.875rem, 1.45rem + 1.4vw, 2.5rem);
+  --text-3xl-lh: 1.15;
+  --text-4xl: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  --text-4xl-lh: 1.08;
+  --text-5xl: clamp(2.125rem, 1.55rem + 2.8vw, 4rem);
+  --text-5xl-lh: 1.04;
+
+  /* 4px Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Radii by Role */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Restrained Elevation */
+  --shadow-subtle: 0 1px 2px rgba(42, 36, 33, 0.06);
+  --shadow-elevated: 0 12px 32px -12px rgba(42, 36, 33, 0.16);
+  --shadow-stage: 0 24px 48px -20px rgba(42, 36, 33, 0.22);
+
+  /* Layout Constraints */
+  --container-max: 78rem;
+  --measure-prose: 64ch;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 220ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}

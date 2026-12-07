@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rana-kushagr.github.io/deepika-makeover/sitemap.xml

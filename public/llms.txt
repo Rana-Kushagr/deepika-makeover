@@ -1,0 +1,15 @@
+# Deepika Makeover
+
+> Makeup and bridal beauty studio in Delhi, India.
+
+## Overview
+Deepika Makeover offers bridal, engagement, sangeet, party, editorial, hair styling, draping, and pre-event trial makeup services across Delhi NCR.
+
+## Core Pages
+- `/` — Editorial home, interactive 3D palette showcase, services index, craft calibration, and booking brief builder.
+- `/services` — Complete directory of makeup disciplines, skin preparation, and session timings.
+- `/booking` — Structured consultation and booking brief generator.
+- `/privacy`, `/terms`, `/cookies`, `/accessibility` — Transparency, privacy, storage preferences, and accessibility policies.
+
+## Contact Status
+Direct studio phone, WhatsApp, and Instagram links are configured centrally and marked pending where not yet published by the studio owner.

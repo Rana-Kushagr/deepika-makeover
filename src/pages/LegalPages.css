@@ -1,0 +1,42 @@
+.legal-prose {
+  max-width: 48rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.legal-updated {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.legal-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.legal-section h2 {
+  font-size: var(--text-2xl);
+}
+
+.legal-section p {
+  color: var(--color-text-secondary);
+}
+
+.legal-section code {
+  background-color: var(--color-surface-ivory);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1px 6px;
+  font-size: 0.9em;
+}
+
+.inline-prose-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

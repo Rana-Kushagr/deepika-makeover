@@ -1,0 +1,80 @@
+/* Metric-adjusted fallback to prevent display font swap layout shift */
+@font-face {
+  font-family: 'Cormorant Fallback';
+  src: local('Georgia'), local('Times New Roman');
+  size-adjust: 79%;
+  ascent-override: 108%;
+  descent-override: 28%;
+  line-gap-override: 0%;
+}
+
+/* Base Typography Rules */
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--text-base-lh);
+  color: var(--color-text-primary);
+  background-color: var(--color-canvas);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: inherit;
+}
+
+h1 {
+  font-size: var(--text-5xl);
+  line-height: var(--text-5xl-lh);
+}
+
+h2 {
+  font-size: var(--text-3xl);
+  line-height: var(--text-3xl-lh);
+}
+
+h3 {
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl-lh);
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: var(--text-lg);
+  line-height: var(--text-lg-lh);
+  font-weight: 600;
+}
+
+.display-italic {
+  font-style: italic;
+  font-weight: 500;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: var(--text-xs-lh);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent-terracotta);
+}
+
+.eyebrow-on-dark {
+  color: var(--color-text-gold-on-dark);
+}
+
+.prose {
+  max-width: var(--measure-prose);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
