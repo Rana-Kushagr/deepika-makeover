@@ -1,8 +1,8 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
 import { MAKEUP_DISCIPLINES } from '../data/makeupCatalog';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { AtelierArrowIcon, AtelierCheckIcon } from '../components/icons/AtelierIcons';
 import './ServicesPage.css';
 
 type FilterGroup = 'all' | 'wedding' | 'occasion' | 'craft';
@@ -96,7 +96,7 @@ export function ServicesPage() {
 
                 <div className="dossier-details-two">
                   <div>
-                    <h3>Finish Architecture</h3>
+                    <h3>Makeup Finish &amp; Texture</h3>
                     <p>{item.finishArchitecture}</p>
                   </div>
                   <div>
@@ -108,7 +108,7 @@ export function ServicesPage() {
                 <ul className="dossier-deliverables">
                   {item.deliverables.map((deliv) => (
                     <li key={deliv}>
-                      <Check size={15} className="deliverable-icon" aria-hidden="true" />
+                      <AtelierCheckIcon size={15} className="deliverable-icon" />
                       <span>{deliv}</span>
                     </li>
                   ))}
@@ -136,8 +136,8 @@ export function ServicesPage() {
                 </dl>
 
                 <Link to={`/booking?service=${item.id}`} className="btn btn-primary dossier-cta">
-                  <span>Include in booking brief</span>
-                  <ArrowRight size={16} aria-hidden="true" />
+                  <span>Plan Your Look</span>
+                  <AtelierArrowIcon size={16} />
                 </Link>
               </aside>
             </article>

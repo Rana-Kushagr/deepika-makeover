@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
 import { STUDIO_CONFIG } from '../../config/studio';
+import { AtelierCloseIcon, AtelierMenuIcon } from '../icons/AtelierIcons';
 import './SiteHeader.css';
 
 export function SiteHeader() {
@@ -72,7 +72,7 @@ export function SiteHeader() {
             to="/booking"
             className={({ isActive }) => `nav-link ${isActive ? 'is-active' : ''}`}
           >
-            Booking Brief
+            Look Plan
           </NavLink>
           <NavLink
             to="/accessibility"
@@ -84,7 +84,7 @@ export function SiteHeader() {
 
         <div className="header-actions">
           <Link to="/booking" className="btn btn-primary header-cta">
-            Build booking brief
+            Plan Your Look
           </Link>
 
           <button
@@ -96,7 +96,7 @@ export function SiteHeader() {
             aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             onClick={toggleMenu}
           >
-            {isMobileMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            {isMobileMenuOpen ? <AtelierCloseIcon size={20} /> : <AtelierMenuIcon size={20} />}
           </button>
         </div>
       </div>
@@ -124,14 +124,14 @@ export function SiteHeader() {
               onClick={closeMenu}
               className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}
             >
-              Build Booking Brief
+              Plan Your Look
             </NavLink>
             <NavLink
               to="/privacy"
               onClick={closeMenu}
               className={({ isActive }) => `mobile-nav-link ${isActive ? 'is-active' : ''}`}
             >
-              Privacy & Compliance
+              Privacy &amp; Compliance
             </NavLink>
           </div>
         </nav>

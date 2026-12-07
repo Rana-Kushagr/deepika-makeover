@@ -64,22 +64,29 @@ describe('validateBookingBrief', () => {
     expect(result.isBotTrap).toBe(true);
   });
 
-  it('formats a structured brief when all required inputs are valid', () => {
+  it('formats a structured message including undertone and chair time', () => {
     const input = {
       ...INITIAL_BOOKING_INPUT,
       clientName: 'Meera Kapoor',
       eventDate: '2026-12-24',
       areaInDelhi: 'Chanakyapuri, New Delhi',
       guestCount: '2',
+      estimatedChairTime: '4 hr 10 min',
       skinNotes: 'Dry cheeks, wears contact lenses',
     };
     const validation = validateBookingBrief(input, '2026-12-07');
     expect(validation.isValid).toBe(true);
 
-    const brief = formatBookingBriefText(input, 'Bridal HD & Airbrush Couture', 'Bridal Velvet');
+    const brief = formatBookingBriefText(
+      input,
+      'Bridal HD & Airbrush Couture',
+      'Bridal Velvet',
+      'Rich Caramel',
+    );
     expect(brief).toContain('Meera Kapoor');
     expect(brief).toContain('Chanakyapuri, New Delhi');
     expect(brief).toContain('Bridal HD & Airbrush Couture');
-    expect(brief).toContain('Bridal Velvet');
+    expect(brief).toContain('Rich Caramel');
+    expect(brief).toContain('4 hr 10 min');
   });
 });

@@ -1,16 +1,23 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
-import type { FinishMood } from '../../data/makeupCatalog';
+import type { FinishMood, UndertoneId } from '../../data/makeupCatalog';
 import { STUDIO_CONFIG } from '../../config/studio';
-import { AtelierStage3D } from '../atelier3d/AtelierStage3D';
+import { AtelierArrowIcon } from '../icons/AtelierIcons';
+import { UndertoneShadePreview } from '../palette/UndertoneShadePreview';
 import './HeroSection.css';
 
 interface HeroSectionProps {
   readonly selectedMood: FinishMood;
   readonly onSelectMood: (mood: FinishMood) => void;
+  readonly selectedUndertoneId: UndertoneId;
+  readonly onSelectUndertone: (toneId: UndertoneId) => void;
 }
 
-export function HeroSection({ selectedMood, onSelectMood }: HeroSectionProps) {
+export function HeroSection({
+  selectedMood,
+  onSelectMood,
+  selectedUndertoneId,
+  onSelectUndertone,
+}: HeroSectionProps) {
   return (
     <section className="hero-section" aria-labelledby="hero-heading">
       <div className="container hero-grid">
@@ -22,14 +29,14 @@ export function HeroSection({ selectedMood, onSelectMood }: HeroSectionProps) {
           </h1>
           <p className="hero-lead prose">
             {STUDIO_CONFIG.brandName} brings skin-first bridal HD, airbrush, sangeet, party,
-            editorial makeup, hair architecture, and draping across {STUDIO_CONFIG.city} —
-            calibrated for flash photography and humid wedding schedules without mask-like layers.
+            editorial makeup, hair styling, and draping across {STUDIO_CONFIG.city} — calibrated
+            for photography flash and humid wedding schedules without mask-like layers.
           </p>
 
           <div className="hero-cta-row">
-            <Link to="/booking" className="btn btn-primary">
-              <span>Build a booking brief</span>
-              <ArrowRight size={16} aria-hidden="true" />
+            <Link to="/booking" className="btn btn-primary hero-primary-cta">
+              <span>Plan Your Look</span>
+              <AtelierArrowIcon size={16} />
             </Link>
             <Link to="/services" className="text-action-link">
               Explore all makeup disciplines
@@ -57,7 +64,12 @@ export function HeroSection({ selectedMood, onSelectMood }: HeroSectionProps) {
         </div>
 
         <div className="hero-stage-col">
-          <AtelierStage3D selectedMood={selectedMood} onSelectMood={onSelectMood} />
+          <UndertoneShadePreview
+            selectedMood={selectedMood}
+            onSelectMood={onSelectMood}
+            selectedUndertoneId={selectedUndertoneId}
+            onSelectUndertone={onSelectUndertone}
+          />
         </div>
       </div>
     </section>

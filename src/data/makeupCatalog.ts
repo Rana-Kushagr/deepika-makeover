@@ -6,6 +6,47 @@ export type DisciplineId =
   | 'hair-draping'
   | 'trials-prep';
 
+export type UndertoneId = 'warm-golden' | 'neutral-wheat' | 'rich-caramel';
+
+export interface SkinUndertone {
+  readonly id: UndertoneId;
+  readonly label: string;
+  readonly toneHex: string;
+  readonly shadowHex: string;
+  readonly textOnTone: string;
+  readonly guidance: string;
+}
+
+export const SKIN_UNDERTONES: readonly SkinUndertone[] = [
+  {
+    id: 'warm-golden',
+    label: 'Warm Golden',
+    toneHex: '#ddb78c',
+    shadowHex: '#c69a6a',
+    textOnTone: '#2a2421',
+    guidance:
+      'Golden-olive warmth pairs cleanly with terracotta rouges, soft amber golds, and peach neutralizers without grey cast.',
+  },
+  {
+    id: 'neutral-wheat',
+    label: 'Neutral Wheat',
+    toneHex: '#cb9e74',
+    shadowHex: '#af8057',
+    textOnTone: '#2a2421',
+    guidance:
+      'Balanced wheatish undertones hold both rosewood pinks and burnished bronze smoothly under daylight or ballroom flash.',
+  },
+  {
+    id: 'rich-caramel',
+    label: 'Rich Caramel',
+    toneHex: '#945d3b',
+    shadowHex: '#734326',
+    textOnTone: '#fbf9f5',
+    guidance:
+      'Deeper caramel warmth glows with rich sindoor reds, spiced copper lids, mulberry velvet lips, and true-depth contour.',
+  },
+];
+
 export interface MakeupDiscipline {
   readonly id: DisciplineId;
   readonly label: string;
@@ -14,6 +55,7 @@ export interface MakeupDiscipline {
   readonly finishArchitecture: string;
   readonly skinPrepProtocol: string;
   readonly sessionWindow: string;
+  readonly baseMinutes: number;
   readonly trialPolicy: string;
   readonly travelScope: string;
   readonly touchUpIncluded: string;
@@ -34,6 +76,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
     skinPrepProtocol:
       'Barrier hydration layering, gentle under-eye depuff prep, and silicone-balanced priming matched to skin oil map.',
     sessionWindow: '150 - 180 min',
+    baseMinutes: 165,
     trialPolicy: 'Dedicated pre-bridal trial available',
     travelScope: 'Studio & on-location across Delhi NCR',
     touchUpIncluded: 'Lip touch-up vial, blotting sheets, pin kit',
@@ -62,6 +105,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
     skinPrepProtocol:
       'Lightweight humectant prep paired with sweat-resistant setting mist between cream and powder layers.',
     sessionWindow: '90 - 120 min',
+    baseMinutes: 105,
     trialPolicy: 'Consultation brief or optional trial',
     travelScope: 'Delhi NCR venues & home prep',
     touchUpIncluded: 'Blotting sheet & lip stain touch-up pack',
@@ -90,6 +134,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
     skinPrepProtocol:
       'Soothing ceramide prep designed to smooth dryness without heavy pore-clogging occlusion.',
     sessionWindow: '60 - 75 min',
+    baseMinutes: 65,
     trialPolicy: 'By prior note in booking brief',
     travelScope: 'Group bookings across Delhi NCR',
     touchUpIncluded: 'Mini blotting paper & setting check',
@@ -118,6 +163,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
     skinPrepProtocol:
       'Texture-refining hydration plus camera-test sheen check under flash and natural daylight.',
     sessionWindow: '90 - 150 min',
+    baseMinutes: 120,
     trialPolicy: 'Moodboard alignment before shoot',
     travelScope: 'Studios & outdoor Delhi NCR locations',
     touchUpIncluded: 'On-set look switch option by scope',
@@ -140,12 +186,13 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
     label: 'Hair & Draping',
     title: 'Sculpted Hair Architecture & Draping',
     summary:
-      'Balanced hair structure and secure garment pinning built to carry heavy dupattas, matha patti, passes, and fresh floral work comfortably.',
+      'Balanced hair structure and secure garment pinning built to carry heavy dupattas, matha patti, passa, and fresh floral work comfortably.',
     finishArchitecture:
       'Heat-protected prep, invisible anchor pinning, and breathable structural volume matched to face proportions.',
     skinPrepProtocol:
       'Thermal protectant and anti-frizz serum calibrated for Delhi humidity without greasy residue.',
     sessionWindow: '45 - 75 min',
+    baseMinutes: 60,
     trialPolicy: 'Included with bridal planning',
     travelScope: 'Available standalone or paired',
     touchUpIncluded: 'Spare bobby pins & veil anchor check',
@@ -174,6 +221,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
     skinPrepProtocol:
       'Patch-aware ingredient check for sensitive eyes, fragrance sensitivities, and contact-lens wearers.',
     sessionWindow: '75 - 90 min',
+    baseMinutes: 80,
     trialPolicy: 'Standalone pre-event session',
     travelScope: 'By prior appointment in Delhi',
     touchUpIncluded: 'Recorded shade & prep notes for event day',
@@ -199,10 +247,11 @@ export interface FinishMood {
   readonly subtitle: string;
   readonly description: string;
   readonly panColors: readonly [string, string, string, string];
+  readonly panLabels: readonly [string, string, string, string];
+  readonly panFinishes: readonly [string, string, string, string];
   readonly lipstickColor: string;
   readonly metalTint: string;
-  readonly roughness: number;
-  readonly clearcoat: number;
+  readonly sheenLevel: 'Velvet Matte' | 'Dewy Satin' | 'Metallic Silk' | 'Editorial Semi-Matte';
   readonly bestFor: string;
 }
 
@@ -214,10 +263,11 @@ export const FINISH_MOODS: readonly FinishMood[] = [
     description:
       'Built for traditional pheras and red or ivory bridal textiles—velvet-matte lip depth paired with diffused champagne eye radiance.',
     panColors: ['#843e31', '#a85c4d', '#d8be94', '#3c2924'],
+    panLabels: ['Sindoor Rouge', 'Rosewood Clay', 'Champagne Foil', 'Kohl Espresso'],
+    panFinishes: ['Velvet Matte', 'Satin Blush', 'Pearl Shimmer', 'Tightline Matte'],
     lipstickColor: '#7a2f26',
     metalTint: '#c8a66b',
-    roughness: 0.56,
-    clearcoat: 0.18,
+    sheenLevel: 'Velvet Matte',
     bestFor: 'Wedding ceremonies, pheras & evening receptions',
   },
   {
@@ -227,10 +277,11 @@ export const FINISH_MOODS: readonly FinishMood[] = [
     description:
       'Breathable glass-skin finish with micro-milled pearl highlights—keeps skin texture natural for daytime roka and intimate portraits.',
     panColors: ['#c47d6e', '#dfab94', '#efe4d4', '#7a5a4b'],
+    panLabels: ['Petal Clay', 'Warm Nectar', 'Ivory Pearl', 'Soft Taupe'],
+    panFinishes: ['Cream Tint', 'Luminous Flush', 'Micro-Pearl', 'Soft Satin'],
     lipstickColor: '#a6574c',
     metalTint: '#d6bc8b',
-    roughness: 0.34,
-    clearcoat: 0.62,
+    sheenLevel: 'Dewy Satin',
     bestFor: 'Daylight ceremonies, roka & minimalist bridal looks',
   },
   {
@@ -240,10 +291,11 @@ export const FINISH_MOODS: readonly FinishMood[] = [
     description:
       'Warm metallic depth and high-adhesion bronze lids formulated to resist stage spotlights and movement.',
     panColors: ['#a65638', '#c89b54', '#5a3b2e', '#d7bea1'],
+    panLabels: ['Spiced Copper', 'Burnished Gold', 'Cocoa Depth', 'Sandstone Glow'],
+    panFinishes: ['Baked Foil', 'Liquid Gold', 'Smoked Matte', 'Silk Highlight'],
     lipstickColor: '#8d432e',
     metalTint: '#bfa065',
-    roughness: 0.42,
-    clearcoat: 0.38,
+    sheenLevel: 'Metallic Silk',
     bestFor: 'Sangeet nights, mehendi & warm cocktail lighting',
   },
   {
@@ -253,10 +305,11 @@ export const FINISH_MOODS: readonly FinishMood[] = [
     description:
       'High-contrast editorial tonalities with crisp negative space and colour-true pigment saturation under studio flash.',
     panColors: ['#5d2933', '#9c544b', '#cbb08a', '#26201e'],
+    panLabels: ['Mulberry Wine', 'Terracotta Blush', 'Muted Brass', 'Charcoal Ink'],
+    panFinishes: ['Rich Velvet', 'Diffused Matte', 'Satin Veil', 'Crisp Liner'],
     lipstickColor: '#4c1d27',
     metalTint: '#b89b6a',
-    roughness: 0.5,
-    clearcoat: 0.28,
+    sheenLevel: 'Editorial Semi-Matte',
     bestFor: 'Editorial shoots, reception statements & night galas',
   },
 ];
@@ -307,42 +360,6 @@ export const LIGHTING_PROFILES: readonly LightingProfile[] = [
     pigmentCalibration:
       'True-to-eye undertone mixing so skin matches neck and hands across flash color temperatures.',
     wearNote: 'Brush-ready dry-touch finish for rapid on-set adjustments.',
-  },
-];
-
-export const PROCESS_STEPS: readonly {
-  readonly stepNumber: string;
-  readonly title: string;
-  readonly detail: string;
-  readonly timingNote: string;
-}[] = [
-  {
-    stepNumber: '01',
-    title: 'Assemble your booking brief',
-    detail:
-      'Choose your makeup discipline, Delhi NCR area, tentative date, headcount, and finish preference using the brief composer.',
-    timingNote: 'Takes ~2 minutes',
-  },
-  {
-    stepNumber: '02',
-    title: 'Undertone, outfit & schedule alignment',
-    detail:
-      'Share outfit fabric tones, lighting context (daylight mandap or evening ballroom), and ceremony timing so call times stay realistic.',
-    timingNote: 'Pre-event review',
-  },
-  {
-    stepNumber: '03',
-    title: 'Optional pre-bridal trial & hygiene check',
-    detail:
-      'Test shade oxidation, lash comfort, and sensitive-skin prep well before your event date.',
-    timingNote: '75 - 90 min session',
-  },
-  {
-    stepNumber: '04',
-    title: 'Event-day artistry & touch-up kit handoff',
-    detail:
-      'Calm, punctual prep on location or in studio, finishing with dupatta/draping security checks and your touch-up essentials.',
-    timingNote: 'On-time buffer built in',
   },
 ];
 

@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Camera, SlidersHorizontal } from 'lucide-react';
 import { STUDIO_CONFIG } from '../../config/studio';
+import {
+  AtelierCameraIcon,
+  AtelierPhoneIcon,
+  AtelierPinIcon,
+} from '../icons/AtelierIcons';
 import './SiteFooter.css';
 
-interface SiteFooterProps {
-  readonly onOpenStoragePreferences: () => void;
-}
-
-export function SiteFooter({ onOpenStoragePreferences }: SiteFooterProps) {
+export function SiteFooter() {
   return (
     <footer className="site-footer band-espresso surface-dark">
       <div className="container site-footer-grid">
@@ -23,7 +23,7 @@ export function SiteFooter({ onOpenStoragePreferences }: SiteFooterProps) {
           <dl className="footer-contact-list">
             <div className="footer-contact-row">
               <dt>
-                <MapPin size={15} aria-hidden="true" />
+                <AtelierPinIcon size={15} />
                 <span>Base</span>
               </dt>
               <dd>{STUDIO_CONFIG.serviceArea}</dd>
@@ -31,7 +31,7 @@ export function SiteFooter({ onOpenStoragePreferences }: SiteFooterProps) {
 
             <div className="footer-contact-row">
               <dt>
-                <Phone size={15} aria-hidden="true" />
+                <AtelierPhoneIcon size={15} />
                 <span>Phone / WhatsApp</span>
               </dt>
               <dd>
@@ -41,7 +41,7 @@ export function SiteFooter({ onOpenStoragePreferences }: SiteFooterProps) {
                   </a>
                 ) : (
                   <span className="footer-pending-note">
-                    Direct studio number will be published soon — prepare a booking brief meanwhile.
+                    Direct studio number will be published soon — plan your look meanwhile.
                   </span>
                 )}
               </dd>
@@ -49,7 +49,7 @@ export function SiteFooter({ onOpenStoragePreferences }: SiteFooterProps) {
 
             <div className="footer-contact-row">
               <dt>
-                <Camera size={15} aria-hidden="true" />
+                <AtelierCameraIcon size={15} />
                 <span>Instagram</span>
               </dt>
               <dd>
@@ -85,14 +85,14 @@ export function SiteFooter({ onOpenStoragePreferences }: SiteFooterProps) {
             </li>
             <li>
               <Link to="/booking" className="footer-link">
-                Booking Brief Builder
+                Plan Your Look
               </Link>
             </li>
           </ul>
         </nav>
 
         <nav className="footer-nav-col" aria-label="Footer legal and compliance links">
-          <h3 className="footer-col-title">Policies & Compliance</h3>
+          <h3 className="footer-col-title">Policies &amp; Compliance</h3>
           <ul className="footer-link-list">
             <li>
               <Link to="/privacy" className="footer-link">
@@ -101,28 +101,18 @@ export function SiteFooter({ onOpenStoragePreferences }: SiteFooterProps) {
             </li>
             <li>
               <Link to="/terms" className="footer-link">
-                Terms & Booking Notice
+                Terms &amp; Booking Notice
               </Link>
             </li>
             <li>
               <Link to="/cookies" className="footer-link">
-                Cookie & Storage Policy
+                Cookie &amp; Storage Policy
               </Link>
             </li>
             <li>
               <Link to="/accessibility" className="footer-link">
                 Accessibility Statement
               </Link>
-            </li>
-            <li>
-              <button
-                type="button"
-                className="footer-pref-btn"
-                onClick={onOpenStoragePreferences}
-              >
-                <SlidersHorizontal size={14} aria-hidden="true" />
-                <span>Manage Storage Preferences</span>
-              </button>
             </li>
           </ul>
         </nav>
@@ -131,7 +121,11 @@ export function SiteFooter({ onOpenStoragePreferences }: SiteFooterProps) {
       <div className="container footer-bottom-bar">
         <p className="footer-bottom-text">
           © {new Date().getFullYear()} {STUDIO_CONFIG.brandName} · {STUDIO_CONFIG.city}. Zero
-          third-party tracking pixels active.
+          advertising trackers or third-party analytics run on this site — see{' '}
+          <Link to="/cookies" className="footer-inline-link">
+            Cookie &amp; Storage Policy
+          </Link>
+          .
         </p>
       </div>
     </footer>

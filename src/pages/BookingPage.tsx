@@ -6,9 +6,9 @@ import { BookingBriefSection } from '../components/sections/BookingBriefSection'
 
 export function BookingPage() {
   useDocumentMeta({
-    title: 'Booking Brief Builder — Deepika Makeover Delhi',
+    title: 'Plan Your Look — Deepika Makeover Delhi',
     description:
-      'Prepare a structured makeup consultation brief for Deepika Makeover in Delhi NCR with event date, venue area, finish mood, and skin sensitivity notes.',
+      'Prepare a structured makeup consultation message for Deepika Makeover in Delhi NCR with event date, venue area, undertone, headcount, and skin sensitivity notes.',
   });
 
   const [searchParams] = useSearchParams();
@@ -18,5 +18,15 @@ export function BookingPage() {
       ? requestedService
       : undefined;
 
-  return <BookingBriefSection initialServiceId={validService} isStandalonePage />;
+  const rawLooks = Number(searchParams.get('looks'));
+  const validLooks =
+    Number.isInteger(rawLooks) && rawLooks >= 1 && rawLooks <= 25 ? rawLooks : undefined;
+
+  return (
+    <BookingBriefSection
+      initialServiceId={validService}
+      initialLooksCount={validLooks}
+      isStandalonePage
+    />
+  );
 }

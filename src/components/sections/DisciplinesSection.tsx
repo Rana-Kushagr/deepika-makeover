@@ -1,17 +1,28 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
 import { MAKEUP_DISCIPLINES } from '../../data/makeupCatalog';
 import type { DisciplineId } from '../../data/makeupCatalog';
+import { ChairTimeCalculator } from '../calculator/ChairTimeCalculator';
+import { AtelierArrowIcon, AtelierCheckIcon } from '../icons/AtelierIcons';
 import './DisciplinesSection.css';
 
 interface DisciplinesSectionProps {
   readonly initialDisciplineId?: DisciplineId;
+  readonly onApplyChairSchedule?: (
+    disciplineId: DisciplineId,
+    totalLooks: number,
+    formattedTime: string,
+  ) => void;
 }
 
-export function DisciplinesSection({ initialDisciplineId = 'bridal' }: DisciplinesSectionProps) {
+export function DisciplinesSection({
+  initialDisciplineId = 'bridal',
+  onApplyChairSchedule,
+}: DisciplinesSectionProps) {
   const [activeId, setActiveId] = useState<DisciplineId>(initialDisciplineId);
+  const [includeLeadLook, setIncludeLeadLook] = useState(true);
+  const [partyLooksCount, setPartyLooksCount] = useState(1);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeIndex = MAKEUP_DISCIPLINES.findIndex((item) => item.id === activeId);
@@ -51,16 +62,12 @@ export function DisciplinesSection({ initialDisciplineId = 'bridal' }: Disciplin
             </h2>
           </div>
           <p className="section-intro-copy prose">
-            Select a discipline to inspect skin preparation, finish architecture, realistic session
+            Select a discipline to inspect skin preparation, makeup finish, realistic session
             timing, and color harmonies.
           </p>
         </div>
 
-        <div
-          className="discipline-tablist"
-          role="tablist"
-          aria-label="Makeup disciplines"
-        >
+        <div className="discipline-tablist" role="tablist" aria-label="Makeup disciplines">
           {MAKEUP_DISCIPLINES.map((discipline, index) => {
             const isSelected = discipline.id === activeDiscipline.id;
             return (
@@ -105,7 +112,7 @@ export function DisciplinesSection({ initialDisciplineId = 'bridal' }: Disciplin
 
             <div className="discipline-protocol-grid">
               <div className="protocol-block">
-                <h4>Finish Architecture</h4>
+                <h4>Makeup Finish &amp; Texture</h4>
                 <p>{activeDiscipline.finishArchitecture}</p>
               </div>
               <div className="protocol-block">
@@ -119,7 +126,7 @@ export function DisciplinesSection({ initialDisciplineId = 'bridal' }: Disciplin
               <ul className="deliverables-list">
                 {activeDiscipline.deliverables.map((item) => (
                   <li key={item}>
-                    <Check size={16} className="deliverable-icon" aria-hidden="true" />
+                    <AtelierCheckIcon size={15} className="deliverable-icon" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -129,10 +136,10 @@ export function DisciplinesSection({ initialDisciplineId = 'bridal' }: Disciplin
             <div className="discipline-cta-row">
               <Link
                 to={`/booking?service=${activeDiscipline.id}`}
-                className="btn btn-primary"
+                className="btn btn-primary discipline-select-btn"
               >
-                <span>Select {activeDiscipline.label} in brief</span>
-                <ArrowRight size={16} aria-hidden="true" />
+                <span>Plan {activeDiscipline.label}</span>
+                <AtelierArrowIcon size={16} />
               </Link>
               <Link to="/services" className="text-action-link">
                 Compare all timings
@@ -181,6 +188,16 @@ export function DisciplinesSection({ initialDisciplineId = 'bridal' }: Disciplin
             </dl>
           </aside>
         </div>
+
+        <ChairTimeCalculator
+          primaryDisciplineId={activeDiscipline.id}
+          includeLeadLook={includeLeadLook}
+          partyLooksCount={partyLooksCount}
+          onChangeDiscipline={setActiveId}
+          onToggleLeadLook={setIncludeLeadLook}
+          onChangePartyCount={setPartyLooksCount}
+          onApplyToBrief={onApplyChairSchedule}
+        />
       </div>
     </section>
   );

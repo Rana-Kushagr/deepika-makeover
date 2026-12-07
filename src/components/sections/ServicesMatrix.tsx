@@ -10,8 +10,8 @@ export function ServicesMatrix() {
           <p className="eyebrow">At-a-Glance Comparison</p>
           <h2 id="matrix-heading">Session timings, trials &amp; scope table</h2>
           <p className="matrix-subtitle prose">
-            Compare session durations and travel scope side by side before choosing your booking
-            brief category. Pricing is confirmed strictly by scope during consultation.
+            Compare session durations and travel scope side by side before planning your look.
+            Pricing is confirmed strictly by scope during consultation.
           </p>
         </div>
 
@@ -28,7 +28,7 @@ export function ServicesMatrix() {
                 <th scope="col">Delhi NCR Travel</th>
                 <th scope="col">Touch-Up Support</th>
                 <th scope="col" className="col-action">
-                  Brief Action
+                  Select
                 </th>
               </tr>
             </thead>

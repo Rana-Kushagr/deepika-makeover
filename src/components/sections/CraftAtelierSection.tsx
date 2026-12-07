@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { ShieldCheck, Sparkles } from 'lucide-react';
 import { HYGIENE_STANDARDS, LIGHTING_PROFILES } from '../../data/makeupCatalog';
 import type { LightingProfile } from '../../data/makeupCatalog';
+import { AtelierShieldIcon, AtelierSparkleIcon } from '../icons/AtelierIcons';
 import './CraftAtelierSection.css';
 
 export function CraftAtelierSection() {
@@ -46,7 +46,7 @@ export function CraftAtelierSection() {
 
           <div className="calibration-panel band-mulberry">
             <div className="calibration-panel-head">
-              <Sparkles size={18} className="calibration-icon" aria-hidden="true" />
+              <AtelierSparkleIcon size={18} className="calibration-icon" />
               <div>
                 <h3>{activeProfile.label}</h3>
                 <p className="calibration-context">{activeProfile.venueContext}</p>
@@ -67,7 +67,7 @@ export function CraftAtelierSection() {
                 <dd>{activeProfile.pigmentCalibration}</dd>
               </div>
               <div className="calibration-spec">
-                <dt>Wear engineering</dt>
+                <dt>All-Day Longevity</dt>
                 <dd>{activeProfile.wearNote}</dd>
               </div>
             </dl>
@@ -77,7 +77,7 @@ export function CraftAtelierSection() {
         <aside className="craft-hygiene-col" aria-labelledby="hygiene-heading">
           <div className="hygiene-card">
             <div className="hygiene-header">
-              <ShieldCheck size={20} className="hygiene-icon" aria-hidden="true" />
+              <AtelierShieldIcon size={20} className="hygiene-icon" />
               <h3 id="hygiene-heading">Atelier Hygiene &amp; Skin-Safety Protocol</h3>
             </div>
             <p className="hygiene-copy">

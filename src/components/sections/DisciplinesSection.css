@@ -1,8 +1,8 @@
 .section-intro-row {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  margin-bottom: var(--space-8);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
 }
 
 @media (min-width: 860px) {
@@ -10,6 +10,7 @@
     flex-direction: row;
     align-items: flex-end;
     justify-content: space-between;
+    margin-bottom: var(--space-8);
   }
 }
 
@@ -25,14 +26,28 @@
 
 .discipline-tablist {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
   gap: var(--space-2);
-  padding-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--color-border-strong);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .discipline-tablist {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
 }
 
 .discipline-tab {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
   min-height: 44px;
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-md);
@@ -41,6 +56,7 @@
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--color-text-primary);
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
@@ -62,7 +78,7 @@
 .discipline-panel {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-8);
+  gap: var(--space-6);
 }
 
 @media (min-width: 960px) {
@@ -77,15 +93,16 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: var(--space-6);
+  padding: var(--space-5);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 @media (min-width: 768px) {
   .discipline-editorial-col {
     padding: var(--space-8);
+    gap: var(--space-6);
   }
 }
 
@@ -162,6 +179,16 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
+}
+
+.discipline-select-btn {
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .discipline-select-btn {
+    width: auto;
+  }
 }
 
 .discipline-ledger-col {

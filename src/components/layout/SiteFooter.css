@@ -1,6 +1,6 @@
 .site-footer {
-  padding-top: var(--space-16);
-  padding-bottom: var(--space-16);
+  padding-top: var(--space-12);
+  padding-bottom: max(var(--space-10), env(safe-area-inset-bottom));
   border-top: 2px solid var(--color-accent-brass);
 }
 

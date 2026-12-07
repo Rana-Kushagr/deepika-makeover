@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import axe from 'axe-core';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppRoutes } from '../App';
 
 function renderAtRoute(route: string) {
@@ -19,7 +19,7 @@ describe('Deepika Makeover web application', () => {
     window.localStorage.clear();
   });
 
-  it('renders editorial hero, interactive stage moods, discipline tabs, and lighting calibration', async () => {
+  it('renders undertone preview, studio standards strip, editorial copy, and interactive tabs', async () => {
     const user = userEvent.setup();
     renderAtRoute('/');
 
@@ -30,23 +30,54 @@ describe('Deepika Makeover web application', () => {
       }),
     ).toBeInTheDocument();
 
-    // Switch 3D finish mood
+    // Studio Standards hairline strip
+    expect(screen.getByText('Freshly Sanitized Brushes Per Client')).toBeInTheDocument();
+    expect(screen.getByText('Dermatologist-Tested Pro Kits')).toBeInTheDocument();
+    expect(screen.getByText('On-Venue Travel Across Delhi NCR')).toBeInTheDocument();
+
+    // Undertone & Shade Preview interactions (no WebGL badge)
+    expect(screen.queryByText(/webgl unavailable/i)).not.toBeInTheDocument();
+    const richCaramelBtn = screen.getByRole('button', { name: /rich caramel/i });
+    await user.click(richCaramelBtn);
+    expect(richCaramelBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/deeper caramel warmth glows/i)).toBeInTheDocument();
+
     const luminousButton = screen.getByRole('button', { name: /luminous dew/i });
     await user.click(luminousButton);
     expect(luminousButton).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/micro-milled pearl highlights/i)).toBeInTheDocument();
 
-    // Switch discipline tab
+    // Beauty-editorial copy verification
+    expect(screen.getByText('Makeup Finish & Texture')).toBeInTheDocument();
+    expect(screen.getByText('All-Day Longevity')).toBeInTheDocument();
+
+    // Switch discipline tab & chair calculator update
     const sangeetTab = screen.getByRole('tab', { name: /engagement & sangeet/i });
     await user.click(sangeetTab);
     expect(sangeetTab).toHaveAttribute('aria-selected', 'true');
-    expect(screen.getByRole('heading', { name: /cocktail, roka & sangeet glam/i })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /cocktail, roka & sangeet glam/i }),
+    ).toBeInTheDocument();
 
-    // Switch craft lighting calibration
-    const flashBtn = screen.getByRole('button', { name: /studio flash/i });
-    await user.click(flashBtn);
-    expect(flashBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/silica-free setting approach/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /increase family or party looks/i }));
+    expect(screen.getByText('4 hr 15 min')).toBeInTheDocument();
+  });
+
+  it('calculates prep dates, persists checklist in localStorage, and resets cleanly', async () => {
+    const user = userEvent.setup();
+    renderAtRoute('/');
+
+    const dateInput = screen.getByLabelText(/your event or shoot date/i);
+    await user.type(dateInput, '2027-02-20');
+
+    expect(screen.getByText('4 Weeks Out')).toBeInTheDocument();
+    expect(screen.getByText('Event Morning')).toBeInTheDocument();
+
+    const firstStep = screen.getByLabelText(/barrier hydration & shade trial alignment/i);
+    await user.click(firstStep);
+    expect(screen.getByText(/1 of 4 prep windows checked/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /reset planner/i }));
+    expect(screen.queryByText('4 Weeks Out')).not.toBeInTheDocument();
   });
 
   it('filters makeup disciplines on the /services directory route', async () => {
@@ -58,51 +89,57 @@ describe('Deepika Makeover web application', () => {
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /hair, draping & trials/i }));
-    expect(screen.getByRole('heading', { name: /sculpted hair architecture & draping/i })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: /bridal hd & airbrush couture/i })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /sculpted hair architecture & draping/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('heading', { name: /bridal hd & airbrush couture/i }),
+    ).not.toBeInTheDocument();
   });
 
-  it('validates booking brief inputs, handles errors cleanly, and produces an editable local brief', async () => {
+  it('validates Plan Your Look inputs, previews message, and copies to clipboard', async () => {
     const user = userEvent.setup();
+    const writeTextSpy = vi
+      .spyOn(navigator.clipboard, 'writeText')
+      .mockResolvedValue(undefined);
     renderAtRoute('/booking?service=engagement');
 
-    // Submit blank form to verify validation errors without losing focus/accessibility
-    await user.click(screen.getByRole('button', { name: /generate booking brief/i }));
+    await user.click(screen.getByRole('button', { name: /preview look plan message/i }));
     expect(screen.getByText(/enter your name/i)).toBeInTheDocument();
-    expect(screen.getByText(/select a target event/i)).toBeInTheDocument();
 
-    // Fill valid inputs
     await user.type(screen.getByLabelText(/your name/i), 'Riya Malhotra');
-    const futureDate = '2026-12-28';
-    await user.type(screen.getByLabelText(/event or trial date/i), futureDate);
+    await user.type(screen.getByLabelText(/event or trial date/i), '2027-01-28');
     await user.type(screen.getByLabelText(/venue or locality in delhi ncr/i), 'Mehrauli, New Delhi');
 
-    await user.click(screen.getByRole('button', { name: /generate booking brief/i }));
+    await user.click(screen.getByRole('button', { name: /preview look plan message/i }));
 
-    expect(screen.getByRole('heading', { name: /booking brief ready on this device/i })).toBeInTheDocument();
-    expect(screen.getByText(/Riya Malhotra/)).toBeInTheDocument();
-    expect(screen.getByText(/Cocktail, Roka & Sangeet Glam/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /formatted message preview ready/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText(/live preview of formatted look plan message/i)).toHaveTextContent(
+      'Riya Malhotra',
+    );
 
-    // Edit details preserves entered values
+    await user.click(screen.getByRole('button', { name: /copy message/i }));
+    expect(writeTextSpy).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/message copied to your clipboard/i)).toBeInTheDocument();
+
     await user.click(screen.getByRole('button', { name: /edit details/i }));
     expect(screen.getByLabelText(/your name/i)).toHaveValue('Riya Malhotra');
   });
 
-  it('persists cookie/storage banner decision and renders branded 404 route', async () => {
-    const user = userEvent.setup();
+  it('removes fixed privacy bar overlay and renders branded 404 route', () => {
     renderAtRoute('/non-existent-page');
-
-    expect(screen.getByRole('heading', { level: 1, name: /this page does not exist/i })).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: /reject all/i }));
-    expect(screen.queryByRole('region', { name: /storage and privacy consent/i })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: /this page does not exist/i }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /reject all/i })).not.toBeInTheDocument();
   });
 
   it('passes axe accessibility checks on the booking route with zero critical/serious violations', async () => {
     const { container } = renderAtRoute('/booking');
     const results = await axe.run(container, {
       rules: {
-        // Color contrast is evaluated in real Chromium; jsdom lacks computed pixel layouts.
         'color-contrast': { enabled: false },
       },
     });

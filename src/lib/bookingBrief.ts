@@ -1,4 +1,4 @@
-import type { DisciplineId, FinishMood } from '../data/makeupCatalog';
+import type { DisciplineId, FinishMood, UndertoneId } from '../data/makeupCatalog';
 
 export interface BookingBriefInput {
   readonly clientName: string;
@@ -6,7 +6,9 @@ export interface BookingBriefInput {
   readonly areaInDelhi: string;
   readonly serviceId: DisciplineId;
   readonly finishMoodId: FinishMood['id'];
+  readonly undertoneId: UndertoneId;
   readonly guestCount: string;
+  readonly estimatedChairTime: string;
   readonly lightingContext: string;
   readonly skinNotes: string;
   readonly companyWebsite: string;
@@ -26,7 +28,9 @@ export const INITIAL_BOOKING_INPUT: BookingBriefInput = {
   areaInDelhi: '',
   serviceId: 'bridal',
   finishMoodId: 'bridal-velvet',
+  undertoneId: 'neutral-wheat',
   guestCount: '1',
+  estimatedChairTime: '185 min',
   lightingContext: 'Evening ballroom / warm indoor lighting',
   skinNotes: '',
   companyWebsite: '',
@@ -47,7 +51,7 @@ export function validateBookingBrief(
   const errors: BookingFieldErrors = {};
 
   if (input.clientName.trim().length < 2) {
-    errors.clientName = 'Enter your name (at least 2 characters) so we can address your brief.';
+    errors.clientName = 'Enter your name (at least 2 characters) so we can address your look plan.';
   } else if (input.clientName.trim().length > 80) {
     errors.clientName = 'Keep the name under 80 characters.';
   }
@@ -59,7 +63,8 @@ export function validateBookingBrief(
   }
 
   if (input.areaInDelhi.trim().length < 3) {
-    errors.areaInDelhi = 'Specify a venue or locality in Delhi NCR (e.g., South Extension, Chanakyapuri).';
+    errors.areaInDelhi =
+      'Specify a venue or locality in Delhi NCR (e.g., South Extension, Chanakyapuri).';
   } else if (input.areaInDelhi.trim().length > 120) {
     errors.areaInDelhi = 'Keep the venue or locality note under 120 characters.';
   }
@@ -84,23 +89,27 @@ export function formatBookingBriefText(
   input: BookingBriefInput,
   serviceTitle: string,
   finishName: string,
+  undertoneLabel: string,
 ): string {
   const lines = [
-    'DEEPIKA MAKEOVER — CONSULTATION BRIEF',
+    'DEEPIKA MAKEOVER — LOOK PLAN & CONSULTATION MESSAGE',
     'Location Base: Delhi NCR',
     '----------------------------------------',
     `Client Name: ${input.clientName.trim()}`,
     `Target Date: ${input.eventDate}`,
     `Delhi NCR Area / Venue: ${input.areaInDelhi.trim()}`,
     `Makeup Discipline: ${serviceTitle}`,
-    `Preferred Finish Mood: ${finishName}`,
+    `Finish Mood: ${finishName}`,
+    `Skin Undertone: ${undertoneLabel}`,
     `Number of Looks: ${input.guestCount}`,
+    `Estimated Chair Time: ${input.estimatedChairTime}`,
     `Lighting Environment: ${input.lightingContext}`,
     `Skin, Sensitivity & Outfit Notes: ${
       input.skinNotes.trim() ? input.skinNotes.trim() : 'None specified yet'
     }`,
+    'Fee Quote: By consultation (scope-based)',
     '----------------------------------------',
-    'Note: Prepared client-side via deepika-makeover brief builder.',
+    'Prepared client-side via Deepika Makeover.',
   ];
   return lines.join('\n');
 }

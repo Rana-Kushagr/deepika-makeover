@@ -1,8 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 
-if (!window.scrollTo) {
-  window.scrollTo = () => {};
-}
+window.scrollTo = () => {};
 
 if (!window.matchMedia) {
   window.matchMedia = (query: string) => ({

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { AtelierArrowLeftIcon } from '../components/icons/AtelierIcons';
 
 export function NotFoundPage() {
   useDocumentMeta({
@@ -17,11 +17,11 @@ export function NotFoundPage() {
         </h1>
         <p className="prose" style={{ color: 'var(--color-text-secondary)', marginBottom: '1.75rem' }}>
           Check the web address or return to the Deepika Makeover home page to explore makeup
-          disciplines or assemble a booking brief.
+          disciplines or plan your look.
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
           <Link to="/" className="btn btn-primary">
-            <ArrowLeft size={16} aria-hidden="true" />
+            <AtelierArrowLeftIcon size={16} />
             <span>Back to Atelier Home</span>
           </Link>
           <Link to="/services" className="btn btn-secondary">

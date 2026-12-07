@@ -1,34 +1,43 @@
 import { useId, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import {
-  AlertCircle,
-  CheckCircle2,
-  Copy,
-  Download,
-  Edit3,
-  Info,
-  RotateCcw,
-} from 'lucide-react';
-import { FINISH_MOODS, MAKEUP_DISCIPLINES } from '../../data/makeupCatalog';
-import type { DisciplineId, FinishMood } from '../../data/makeupCatalog';
-import { STUDIO_CONFIG, hasDirectContactConfigured } from '../../config/studio';
+  FINISH_MOODS,
+  MAKEUP_DISCIPLINES,
+  SKIN_UNDERTONES,
+} from '../../data/makeupCatalog';
+import type { DisciplineId, FinishMood, UndertoneId } from '../../data/makeupCatalog';
+import { STUDIO_CONFIG, sanitizeContactHref } from '../../config/studio';
+import { calculateChairTime } from '../../lib/chairTime';
 import {
   INITIAL_BOOKING_INPUT,
   formatBookingBriefText,
   validateBookingBrief,
 } from '../../lib/bookingBrief';
 import type { BookingBriefInput, BookingFieldErrors } from '../../lib/bookingBrief';
+import {
+  AtelierAlertIcon,
+  AtelierCheckIcon,
+  AtelierCopyIcon,
+  AtelierDownloadIcon,
+  AtelierEditIcon,
+  AtelierInfoIcon,
+  AtelierResetIcon,
+} from '../icons/AtelierIcons';
 import './BookingBriefSection.css';
 
 interface BookingBriefSectionProps {
   readonly initialServiceId?: DisciplineId;
   readonly initialFinishMoodId?: FinishMood['id'];
+  readonly initialUndertoneId?: UndertoneId;
+  readonly initialLooksCount?: number;
   readonly isStandalonePage?: boolean;
 }
 
 export function BookingBriefSection({
   initialServiceId,
   initialFinishMoodId,
+  initialUndertoneId,
+  initialLooksCount,
   isStandalonePage = false,
 }: BookingBriefSectionProps) {
   const formId = useId();
@@ -36,9 +45,13 @@ export function BookingBriefSection({
     ...INITIAL_BOOKING_INPUT,
     serviceId: initialServiceId ?? INITIAL_BOOKING_INPUT.serviceId,
     finishMoodId: initialFinishMoodId ?? INITIAL_BOOKING_INPUT.finishMoodId,
+    undertoneId: initialUndertoneId ?? INITIAL_BOOKING_INPUT.undertoneId,
+    guestCount: initialLooksCount ? String(initialLooksCount) : INITIAL_BOOKING_INPUT.guestCount,
   }));
   const [serviceOverride, setServiceOverride] = useState<DisciplineId | null>(null);
   const [finishMoodOverride, setFinishMoodOverride] = useState<FinishMood['id'] | null>(null);
+  const [undertoneOverride, setUndertoneOverride] = useState<UndertoneId | null>(null);
+  const [guestsOverride, setGuestsOverride] = useState<string | null>(null);
   const [touchedFields, setTouchedFields] = useState<Partial<Record<keyof BookingBriefInput, boolean>>>({});
   const [errors, setErrors] = useState<BookingFieldErrors>({});
   const [isBotBlocked, setIsBotBlocked] = useState(false);
@@ -51,10 +64,26 @@ export function BookingBriefSection({
   const areaInputRef = useRef<HTMLInputElement | null>(null);
   const guestInputRef = useRef<HTMLInputElement | null>(null);
 
+  const activeServiceId = serviceOverride ?? initialServiceId ?? formState.serviceId;
+  const activeMoodId = finishMoodOverride ?? initialFinishMoodId ?? formState.finishMoodId;
+  const activeUndertoneId = undertoneOverride ?? initialUndertoneId ?? formState.undertoneId;
+  const activeGuests =
+    guestsOverride ?? (initialLooksCount ? String(initialLooksCount) : formState.guestCount);
+
+  const numericLooks = Math.max(1, Math.min(25, Math.floor(Number(activeGuests) || 1)));
+  const liveChairEstimate = calculateChairTime({
+    primaryDisciplineId: activeServiceId,
+    includeLeadLook: true,
+    partyLooksCount: Math.max(0, numericLooks - 1),
+  });
+
   const effectiveInput: BookingBriefInput = {
     ...formState,
-    serviceId: serviceOverride ?? initialServiceId ?? formState.serviceId,
-    finishMoodId: finishMoodOverride ?? initialFinishMoodId ?? formState.finishMoodId,
+    serviceId: activeServiceId,
+    finishMoodId: activeMoodId,
+    undertoneId: activeUndertoneId,
+    guestCount: activeGuests,
+    estimatedChairTime: liveChairEstimate.formattedDuration,
   };
 
   const updateField = <K extends keyof BookingBriefInput>(
@@ -66,6 +95,12 @@ export function BookingBriefSection({
     }
     if (field === 'finishMoodId') {
       setFinishMoodOverride(value as FinishMood['id']);
+    }
+    if (field === 'undertoneId') {
+      setUndertoneOverride(value as UndertoneId);
+    }
+    if (field === 'guestCount') {
+      setGuestsOverride(value as string);
     }
     const nextState = { ...effectiveInput, [field]: value };
     setFormState(nextState);
@@ -121,11 +156,14 @@ export function BookingBriefSection({
       MAKEUP_DISCIPLINES.find((d) => d.id === effectiveInput.serviceId) ?? MAKEUP_DISCIPLINES[0]!;
     const matchedMood =
       FINISH_MOODS.find((m) => m.id === effectiveInput.finishMoodId) ?? FINISH_MOODS[0]!;
+    const matchedUndertone =
+      SKIN_UNDERTONES.find((u) => u.id === effectiveInput.undertoneId) ?? SKIN_UNDERTONES[1]!;
 
     const formatted = formatBookingBriefText(
       effectiveInput,
       matchedDiscipline.title,
       matchedMood.name,
+      matchedUndertone.label,
     );
 
     setErrors({});
@@ -135,7 +173,7 @@ export function BookingBriefSection({
     }, 0);
   };
 
-  const handleCopyBrief = async () => {
+  const handleCopyMessage = async () => {
     if (!generatedBriefText) {
       return;
     }
@@ -155,7 +193,7 @@ export function BookingBriefSection({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'deepika-makeover-booking-brief.txt';
+    link.download = 'deepika-makeover-look-plan.txt';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -167,9 +205,12 @@ export function BookingBriefSection({
       ...INITIAL_BOOKING_INPUT,
       serviceId: initialServiceId ?? INITIAL_BOOKING_INPUT.serviceId,
       finishMoodId: initialFinishMoodId ?? INITIAL_BOOKING_INPUT.finishMoodId,
+      undertoneId: initialUndertoneId ?? INITIAL_BOOKING_INPUT.undertoneId,
     });
     setServiceOverride(null);
     setFinishMoodOverride(null);
+    setUndertoneOverride(null);
+    setGuestsOverride(null);
     setTouchedFields({});
     setErrors({});
     setIsBotBlocked(false);
@@ -177,7 +218,12 @@ export function BookingBriefSection({
     setCopyFeedback('idle');
   };
 
-  const hasDirectContact = hasDirectContactConfigured(STUDIO_CONFIG);
+  const prefilledWhatsappHref =
+    STUDIO_CONFIG.whatsappHref && generatedBriefText
+      ? sanitizeContactHref(
+          `${STUDIO_CONFIG.whatsappHref}?text=${encodeURIComponent(generatedBriefText)}`,
+        )
+      : null;
 
   return (
     <section
@@ -190,68 +236,38 @@ export function BookingBriefSection({
           <p className="eyebrow">Consultation Preparation</p>
           {isStandalonePage ? (
             <h1 id={`${formId}-heading`} className="booking-heading">
-              Prepare your Deepika Makeover brief
+              Plan Your Look
             </h1>
           ) : (
             <h2 id={`${formId}-heading`} className="booking-heading">
-              Prepare your Deepika Makeover brief
+              Plan Your Look
             </h2>
           )}
           <p className="booking-lead prose">
-            Gather your date, Delhi NCR venue locality, finish mood, and skin notes into one clear
-            brief before reaching out.
+            Gather your date, Delhi NCR venue locality, skin undertone, headcount, and skin notes
+            into one ready-to-send message.
           </p>
 
+          <div className="chair-summary-callout">
+            <span className="chair-summary-kicker">Estimated Studio / Venue Chair Time</span>
+            <span className="chair-summary-value tabular-nums">
+              {liveChairEstimate.formattedDuration} ({numericLooks}{' '}
+              {numericLooks === 1 ? 'look' : 'looks'})
+            </span>
+            <span className="chair-summary-fee">{liveChairEstimate.feePolicy}</span>
+          </div>
+
           <div className="booking-honest-notice" role="note">
-            <Info size={18} className="notice-icon" aria-hidden="true" />
+            <AtelierInfoIcon size={18} className="notice-icon" />
             <div>
-              <p className="notice-title">Local brief composer — no silent backend</p>
+              <p className="notice-title">Prepared on your device — zero hidden forms</p>
               <p className="notice-body">
-                {hasDirectContact
-                  ? 'Your brief stays on your device until you share it via the studio channels below.'
-                  : 'Direct phone, WhatsApp, and Instagram channels are not yet attached by the studio owner. Generating this brief formats a clean text file on your device so nothing gets lost—it does not transmit data to a remote server yet.'}
+                {STUDIO_CONFIG.whatsappHref
+                  ? 'Generate your formatted look plan to send directly on WhatsApp or copy to your clipboard.'
+                  : 'Direct phone, WhatsApp, and Instagram channels are not yet attached by the studio owner. Generating your plan formats a live message you can copy or download right away.'}
               </p>
             </div>
           </div>
-
-          {hasDirectContact ? (
-            <div className="direct-channels-card">
-              <p className="channels-label">Direct studio channels</p>
-              <ul className="channels-list">
-                {STUDIO_CONFIG.phoneHref && STUDIO_CONFIG.phoneDisplay ? (
-                  <li>
-                    <a href={STUDIO_CONFIG.phoneHref} className="text-action-link">
-                      Call {STUDIO_CONFIG.phoneDisplay}
-                    </a>
-                  </li>
-                ) : null}
-                {STUDIO_CONFIG.whatsappHref ? (
-                  <li>
-                    <a
-                      href={STUDIO_CONFIG.whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-action-link"
-                    >
-                      Message on WhatsApp
-                    </a>
-                  </li>
-                ) : null}
-                {STUDIO_CONFIG.instagramHref && STUDIO_CONFIG.instagramHandle ? (
-                  <li>
-                    <a
-                      href={STUDIO_CONFIG.instagramHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-action-link"
-                    >
-                      Instagram ({STUDIO_CONFIG.instagramHandle})
-                    </a>
-                  </li>
-                ) : null}
-              </ul>
-            </div>
-          ) : null}
         </div>
 
         <div className="booking-form-col">
@@ -263,45 +279,69 @@ export function BookingBriefSection({
               aria-labelledby={`${formId}-ready-heading`}
             >
               <div className="brief-output-header">
-                <CheckCircle2 size={22} className="brief-success-icon" aria-hidden="true" />
+                <AtelierCheckIcon size={20} className="brief-success-icon" />
                 <div>
-                  <h3 id={`${formId}-ready-heading`}>Booking brief ready on this device</h3>
+                  <h3 id={`${formId}-ready-heading`}>Formatted message preview ready</h3>
                   <p>
-                    {hasDirectContact
-                      ? 'Copy this brief and send it via our direct studio channel.'
-                      : 'Copy or download this brief now so it is ready as soon as studio contact details are added.'}
+                    Copy this formatted message, download the <code>.txt</code> copy, or send via
+                    WhatsApp once studio contact details are live.
                   </p>
                 </div>
               </div>
 
-              <pre className="brief-pre">{generatedBriefText}</pre>
+              <pre className="brief-pre" aria-label="Live preview of formatted look plan message">
+                {generatedBriefText}
+              </pre>
 
               <div className="brief-output-actions">
-                <button type="button" className="btn btn-primary" onClick={handleCopyBrief}>
-                  <Copy size={16} aria-hidden="true" />
-                  <span>Copy brief text</span>
+                <button type="button" className="btn btn-primary" onClick={handleCopyMessage}>
+                  <AtelierCopyIcon size={15} />
+                  <span>Copy Message</span>
                 </button>
+
                 <button type="button" className="btn btn-secondary" onClick={handleDownloadBrief}>
-                  <Download size={16} aria-hidden="true" />
+                  <AtelierDownloadIcon size={15} />
                   <span>Download .txt</span>
                 </button>
+
+                {prefilledWhatsappHref ? (
+                  <a
+                    href={prefilledWhatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary"
+                  >
+                    <span>Send via WhatsApp</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    disabled
+                    title="WhatsApp number pending studio configuration"
+                  >
+                    <span>WhatsApp Link (Pending Number)</span>
+                  </button>
+                )}
+
                 <button
                   type="button"
                   className="btn btn-secondary"
                   onClick={() => setGeneratedBriefText(null)}
                 >
-                  <Edit3 size={16} aria-hidden="true" />
-                  <span>Edit details</span>
+                  <AtelierEditIcon size={15} />
+                  <span>Edit Details</span>
                 </button>
+
                 <button type="button" className="btn btn-secondary" onClick={handleReset}>
-                  <RotateCcw size={16} aria-hidden="true" />
-                  <span>Start fresh</span>
+                  <AtelierResetIcon size={15} />
+                  <span>Start Fresh</span>
                 </button>
               </div>
 
               <div aria-live="polite" className="brief-live-status">
                 {copyFeedback === 'copied' ? (
-                  <p className="status-success">Brief copied to your clipboard.</p>
+                  <p className="status-success">Message copied to your clipboard.</p>
                 ) : null}
                 {copyFeedback === 'failed' ? (
                   <p className="status-warning">
@@ -315,7 +355,7 @@ export function BookingBriefSection({
             <form className="booking-form" onSubmit={handleSubmit} noValidate>
               {isBotBlocked ? (
                 <div className="form-alert-error" role="alert">
-                  <AlertCircle size={18} aria-hidden="true" />
+                  <AtelierAlertIcon size={16} />
                   <span>
                     Automated submission check triggered. Clear hidden autofill fields and submit
                     manually.
@@ -332,7 +372,7 @@ export function BookingBriefSection({
                   type="text"
                   tabIndex={-1}
                   autoComplete="off"
-                  value={formState.companyWebsite}
+                  value={effectiveInput.companyWebsite}
                   onChange={(e) => updateField('companyWebsite', e.target.value)}
                 />
               </div>
@@ -352,13 +392,13 @@ export function BookingBriefSection({
                     aria-invalid={Boolean(errors.clientName)}
                     aria-describedby={errors.clientName ? `${formId}-name-err` : undefined}
                     className={`field-control ${errors.clientName ? 'has-error' : ''}`}
-                    value={formState.clientName}
+                    value={effectiveInput.clientName}
                     onChange={(e) => updateField('clientName', e.target.value)}
                     onBlur={() => handleFieldBlur('clientName')}
                   />
                   {errors.clientName ? (
                     <p id={`${formId}-name-err`} className="field-error" role="alert">
-                      <AlertCircle size={14} aria-hidden="true" />
+                      <AtelierAlertIcon size={14} />
                       <span>{errors.clientName}</span>
                     </p>
                   ) : null}
@@ -377,13 +417,13 @@ export function BookingBriefSection({
                     aria-invalid={Boolean(errors.eventDate)}
                     aria-describedby={errors.eventDate ? `${formId}-date-err` : undefined}
                     className={`field-control ${errors.eventDate ? 'has-error' : ''}`}
-                    value={formState.eventDate}
+                    value={effectiveInput.eventDate}
                     onChange={(e) => updateField('eventDate', e.target.value)}
                     onBlur={() => handleFieldBlur('eventDate')}
                   />
                   {errors.eventDate ? (
                     <p id={`${formId}-date-err`} className="field-error" role="alert">
-                      <AlertCircle size={14} aria-hidden="true" />
+                      <AtelierAlertIcon size={14} />
                       <span>{errors.eventDate}</span>
                     </p>
                   ) : null}
@@ -406,13 +446,13 @@ export function BookingBriefSection({
                     aria-invalid={Boolean(errors.areaInDelhi)}
                     aria-describedby={errors.areaInDelhi ? `${formId}-area-err` : undefined}
                     className={`field-control ${errors.areaInDelhi ? 'has-error' : ''}`}
-                    value={formState.areaInDelhi}
+                    value={effectiveInput.areaInDelhi}
                     onChange={(e) => updateField('areaInDelhi', e.target.value)}
                     onBlur={() => handleFieldBlur('areaInDelhi')}
                   />
                   {errors.areaInDelhi ? (
                     <p id={`${formId}-area-err`} className="field-error" role="alert">
-                      <AlertCircle size={14} aria-hidden="true" />
+                      <AtelierAlertIcon size={14} />
                       <span>{errors.areaInDelhi}</span>
                     </p>
                   ) : null}
@@ -420,7 +460,7 @@ export function BookingBriefSection({
 
                 <div className="form-field">
                   <label htmlFor={`${formId}-guests`} className="field-label">
-                    Number of looks <span className="required-mark">(1–25)</span>
+                    Total looks (Lead + Family) <span className="required-mark">(1–25)</span>
                   </label>
                   <input
                     ref={guestInputRef}
@@ -434,13 +474,13 @@ export function BookingBriefSection({
                     aria-invalid={Boolean(errors.guestCount)}
                     aria-describedby={errors.guestCount ? `${formId}-guests-err` : undefined}
                     className={`field-control ${errors.guestCount ? 'has-error' : ''}`}
-                    value={formState.guestCount}
+                    value={effectiveInput.guestCount}
                     onChange={(e) => updateField('guestCount', e.target.value)}
                     onBlur={() => handleFieldBlur('guestCount')}
                   />
                   {errors.guestCount ? (
                     <p id={`${formId}-guests-err`} className="field-error" role="alert">
-                      <AlertCircle size={14} aria-hidden="true" />
+                      <AtelierAlertIcon size={14} />
                       <span>{errors.guestCount}</span>
                     </p>
                   ) : null}
@@ -457,9 +497,7 @@ export function BookingBriefSection({
                     name="serviceId"
                     className="field-control"
                     value={effectiveInput.serviceId}
-                    onChange={(e) =>
-                      updateField('serviceId', e.target.value as DisciplineId)
-                    }
+                    onChange={(e) => updateField('serviceId', e.target.value as DisciplineId)}
                   >
                     {MAKEUP_DISCIPLINES.map((d) => (
                       <option key={d.id} value={d.id}>
@@ -478,9 +516,7 @@ export function BookingBriefSection({
                     name="finishMoodId"
                     className="field-control"
                     value={effectiveInput.finishMoodId}
-                    onChange={(e) =>
-                      updateField('finishMoodId', e.target.value as FinishMood['id'])
-                    }
+                    onChange={(e) => updateField('finishMoodId', e.target.value as FinishMood['id'])}
                   >
                     {FINISH_MOODS.map((m) => (
                       <option key={m.id} value={m.id}>
@@ -491,30 +527,51 @@ export function BookingBriefSection({
                 </div>
               </div>
 
-              <div className="form-field">
-                <label htmlFor={`${formId}-lighting`} className="field-label">
-                  Expected ceremony or shoot lighting
-                </label>
-                <select
-                  id={`${formId}-lighting`}
-                  name="lightingContext"
-                  className="field-control"
-                  value={formState.lightingContext}
-                  onChange={(e) => updateField('lightingContext', e.target.value)}
-                >
-                  <option value="Daylight outdoor / open mandap">
-                    Daylight outdoor / open mandap
-                  </option>
-                  <option value="Evening ballroom / warm indoor lighting">
-                    Evening ballroom / warm indoor lighting
-                  </option>
-                  <option value="Studio flash / campaign camera rig">
-                    Studio flash / campaign camera rig
-                  </option>
-                  <option value="Both daylight ceremony and evening reception">
-                    Both daylight ceremony and evening reception
-                  </option>
-                </select>
+              <div className="form-row-two">
+                <div className="form-field">
+                  <label htmlFor={`${formId}-undertone`} className="field-label">
+                    Skin undertone profile
+                  </label>
+                  <select
+                    id={`${formId}-undertone`}
+                    name="undertoneId"
+                    className="field-control"
+                    value={effectiveInput.undertoneId}
+                    onChange={(e) => updateField('undertoneId', e.target.value as UndertoneId)}
+                  >
+                    {SKIN_UNDERTONES.map((u) => (
+                      <option key={u.id} value={u.id}>
+                        {u.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="form-field">
+                  <label htmlFor={`${formId}-lighting`} className="field-label">
+                    Ceremony or shoot lighting
+                  </label>
+                  <select
+                    id={`${formId}-lighting`}
+                    name="lightingContext"
+                    className="field-control"
+                    value={effectiveInput.lightingContext}
+                    onChange={(e) => updateField('lightingContext', e.target.value)}
+                  >
+                    <option value="Daylight outdoor / open mandap">
+                      Daylight outdoor / open mandap
+                    </option>
+                    <option value="Evening ballroom / warm indoor lighting">
+                      Evening ballroom / warm indoor lighting
+                    </option>
+                    <option value="Studio flash / campaign camera rig">
+                      Studio flash / campaign camera rig
+                    </option>
+                    <option value="Both daylight ceremony and evening reception">
+                      Both daylight ceremony and evening reception
+                    </option>
+                  </select>
+                </div>
               </div>
 
               <div className="form-field">
@@ -533,25 +590,24 @@ export function BookingBriefSection({
                     errors.skinNotes ? `${formId}-notes-err` : `${formId}-notes-help`
                   }
                   className={`field-control field-textarea ${errors.skinNotes ? 'has-error' : ''}`}
-                  value={formState.skinNotes}
+                  value={effectiveInput.skinNotes}
                   onChange={(e) => updateField('skinNotes', e.target.value)}
                   onBlur={() => handleFieldBlur('skinNotes')}
                 />
                 <p id={`${formId}-notes-help`} className="field-helper">
-                  {formState.skinNotes.length}/500 characters. Stored locally in memory until you
-                  clear or download.
+                  {effectiveInput.skinNotes.length}/500 characters.
                 </p>
                 {errors.skinNotes ? (
                   <p id={`${formId}-notes-err`} className="field-error" role="alert">
-                    <AlertCircle size={14} aria-hidden="true" />
+                    <AtelierAlertIcon size={14} />
                     <span>{errors.skinNotes}</span>
                   </p>
                 ) : null}
               </div>
 
               <div className="form-submit-row">
-                <button type="submit" className="btn btn-primary">
-                  Generate booking brief
+                <button type="submit" className="btn btn-primary booking-submit-btn">
+                  Preview Look Plan Message
                 </button>
               </div>
             </form>
