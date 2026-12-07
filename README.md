@@ -1,2 +1,1 @@
-[hlo
-](https://rana-kushagr.github.io/deepika-makeover/)
+ https://rana-kushagr.github.io/deepika-makeover/
