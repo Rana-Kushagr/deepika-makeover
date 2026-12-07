@@ -112,6 +112,9 @@ describe('Deepika Makeover web application', () => {
     await user.type(screen.getByLabelText(/event or trial date/i), '2027-01-28');
     await user.type(screen.getByLabelText(/venue or locality in delhi ncr/i), 'Mehrauli, New Delhi');
 
+    expect(screen.getByRole('option', { name: 'Bridal Velvet — Evening' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Warm Indoor Ballroom' })).toBeInTheDocument();
+
     await user.click(screen.getByRole('button', { name: /preview look plan message/i }));
 
     expect(

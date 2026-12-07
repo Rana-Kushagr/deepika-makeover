@@ -4,7 +4,7 @@ import './ServicesMatrix.css';
 
 export function ServicesMatrix() {
   return (
-    <section className="section-band" aria-labelledby="matrix-heading">
+    <section className="section-band band-silk" aria-labelledby="matrix-heading">
       <div className="container">
         <div className="matrix-header">
           <p className="eyebrow">At-a-Glance Comparison</p>

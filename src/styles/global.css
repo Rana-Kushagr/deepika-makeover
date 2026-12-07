@@ -18,7 +18,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
@@ -106,7 +106,7 @@ a {
 
 .section-band {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   padding-block: var(--space-12);
   scroll-margin-top: 84px;
 }
@@ -120,6 +120,27 @@ a {
 .section-band > .container {
   position: relative;
   z-index: 1;
+}
+
+.hero-section::before,
+.band-ivory::before,
+.band-silk::before,
+.prep-planner-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%2323191b'%3E%3Ccircle cx='7' cy='9' r='0.9'/%3E%3Ccircle cx='23' cy='4' r='0.7'/%3E%3Ccircle cx='41' cy='11' r='0.8'/%3E%3Ccircle cx='57' cy='6' r='0.7'/%3E%3Ccircle cx='14' cy='25' r='0.8'/%3E%3Ccircle cx='33' cy='21' r='0.9'/%3E%3Ccircle cx='49' cy='27' r='0.7'/%3E%3Ccircle cx='4' cy='41' r='0.7'/%3E%3Ccircle cx='21' cy='38' r='0.9'/%3E%3Ccircle cx='38' cy='45' r='0.8'/%3E%3Ccircle cx='59' cy='39' r='0.8'/%3E%3Ccircle cx='12' cy='56' r='0.8'/%3E%3Ccircle cx='29' cy='52' r='0.7'/%3E%3Ccircle cx='46' cy='58' r='0.9'/%3E%3C/g%3E%3Cg fill='none' stroke='%238c6239' stroke-width='0.6' opacity='0.55'%3E%3Cpath d='M9 17c5-1 9 1 13 0M36 14c4 1 8-1 12 0M17 31c6-1 10 1 15 0M42 33c5 1 10-1 14 0M6 50c5 1 9-1 14 0M33 49c6-1 11 1 16 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 64px 64px;
+}
+
+.band-silk {
+  background-color: var(--color-canvas);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .band-ivory {
@@ -140,8 +161,9 @@ a {
   color: var(--color-text-on-dark);
 }
 
-/* Botanical Watermark Placement (non-interactive, mobile-safe) */
+/* Botanical Watermark Placement (desktop/tablet margin framing >= 768px) */
 .botanical-watermark {
+  display: none;
   position: absolute;
   pointer-events: none;
   user-select: none;
@@ -149,36 +171,71 @@ a {
 }
 
 .botanical-watermark-svg {
-  width: 165px;
+  width: 118px;
   height: auto;
 }
 
+.botanical-watermark.is-mirrored .botanical-watermark-svg {
+  transform: scaleX(-1);
+}
+
+.botanical-margin-right {
+  top: 1.5rem;
+  right: 0;
+}
+
+.botanical-margin-left {
+  top: 2.25rem;
+  left: 0;
+}
+
 @media (min-width: 768px) {
+  .botanical-watermark {
+    display: block;
+  }
+}
+
+@media (min-width: 1180px) {
   .botanical-watermark-svg {
-    width: 260px;
+    width: 152px;
   }
 }
 
-.botanical-top-right {
-  top: -18px;
-  right: -28px;
+@media (min-width: 1380px) {
+  .botanical-watermark-svg {
+    width: 176px;
+  }
 }
 
-.botanical-bottom-left {
-  bottom: -20px;
-  left: -28px;
-  transform: rotate(165deg);
+/* Centered mobile-only botanical hairline rose-stem divider (< 768px) */
+.botanical-mobile-divider {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: var(--space-3);
+  overflow-x: clip;
+  pointer-events: none;
+  user-select: none;
+}
+
+.botanical-divider-ivory {
+  background-color: var(--color-canvas);
+}
+
+.botanical-divider-linen {
+  background-color: var(--color-surface-ivory);
+}
+
+.botanical-mobile-divider-svg {
+  width: min(280px, 76vw);
+  height: 22px;
+  color: var(--color-accent-brass);
+  opacity: 0.25;
 }
 
 @media (min-width: 768px) {
-  .botanical-top-right {
-    top: -10px;
-    right: -12px;
-  }
-
-  .botanical-bottom-left {
-    bottom: -14px;
-    left: -14px;
+  .botanical-mobile-divider {
+    display: none;
   }
 }
 

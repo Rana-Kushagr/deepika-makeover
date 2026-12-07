@@ -114,6 +114,18 @@
   color: var(--color-text-on-dark);
 }
 
+.craft-hygiene-col {
+  display: block;
+}
+
+@media (min-width: 960px) {
+  .craft-hygiene-col {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+  }
+}
+
 .hygiene-card {
   background-color: rgba(251, 249, 245, 0.04);
   border: 1px solid var(--color-border-dark);

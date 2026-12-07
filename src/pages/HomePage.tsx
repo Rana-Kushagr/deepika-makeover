@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { FINISH_MOODS } from '../data/makeupCatalog';
 import type { DisciplineId, FinishMood, UndertoneId } from '../data/makeupCatalog';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { BotanicalMobileDivider } from '../components/decorative/BotanicalRoseAccent';
 import { HeroSection } from '../components/sections/HeroSection';
 import { StudioStandardsStrip } from '../components/sections/StudioStandardsStrip';
 import { DisciplinesSection } from '../components/sections/DisciplinesSection';
@@ -43,10 +44,13 @@ export function HomePage() {
         onSelectUndertone={setSelectedUndertoneId}
       />
       <StudioStandardsStrip />
+      <BotanicalMobileDivider surface="linen" />
       <DisciplinesSection onApplyChairSchedule={handleApplyChairSchedule} />
       <ServicesMatrix />
+      <BotanicalMobileDivider surface="ivory" />
       <CraftAtelierSection />
       <PrepPlannerSection />
+      <BotanicalMobileDivider surface="ivory" />
       <BookingBriefSection
         initialServiceId={plannedServiceId}
         initialFinishMoodId={selectedMood.id}

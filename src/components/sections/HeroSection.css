@@ -1,6 +1,6 @@
 .hero-section {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   padding-top: var(--space-6);
   padding-bottom: var(--space-10);
   background-color: var(--color-canvas);
@@ -123,4 +123,11 @@
   font-size: var(--text-sm);
   color: var(--color-text-primary);
   font-weight: 500;
+}
+
+.hero-contact-link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rana-kushagr.github.io/deepika-makeover/sitemap.xml
+# Update Sitemap URL if STUDIO_CONFIG.siteUrl differs from https://deepikamakeover.com
+Sitemap: https://deepikamakeover.com/sitemap.xml

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { sanitizeContactHref } from '../../config/studio';
+import {
+  buildCanonicalUrl,
+  buildEmailHref,
+  buildInstagramHref,
+  buildPhoneHref,
+  buildWhatsappHref,
+  sanitizeContactHref,
+} from '../../config/studio';
 import {
   INITIAL_BOOKING_INPUT,
   formatBookingBriefText,
@@ -20,6 +27,26 @@ describe('sanitizeContactHref', () => {
     expect(sanitizeContactHref('data:text/html,<script>alert(1)</script>')).toBeNull();
     expect(sanitizeContactHref(null)).toBeNull();
     expect(sanitizeContactHref('   ')).toBeNull();
+  });
+
+  it('builds safe URLs from studio contact config fields when populated', () => {
+    expect(buildWhatsappHref('91 98100 00000', 'Hello Deepika')).toBe(
+      'https://wa.me/919810000000?text=Hello%20Deepika',
+    );
+    expect(buildWhatsappHref(null, 'Hello')).toBeNull();
+    expect(buildPhoneHref('+91 98100 00000')).toBe('tel:+919810000000');
+    expect(buildInstagramHref('@deepikamakeover')).toBe(
+      'https://instagram.com/deepikamakeover',
+    );
+    expect(buildEmailHref('hello@deepikamakeover.com')).toBe(
+      'mailto:hello@deepikamakeover.com',
+    );
+    expect(buildCanonicalUrl('/services', 'https://deepikamakeover.com/')).toBe(
+      'https://deepikamakeover.com/services',
+    );
+    expect(buildCanonicalUrl('/', 'https://deepikamakeover.com')).toBe(
+      'https://deepikamakeover.com/',
+    );
   });
 });
 

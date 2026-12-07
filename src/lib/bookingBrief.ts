@@ -31,7 +31,7 @@ export const INITIAL_BOOKING_INPUT: BookingBriefInput = {
   undertoneId: 'neutral-wheat',
   guestCount: '1',
   estimatedChairTime: '185 min',
-  lightingContext: 'Evening ballroom / warm indoor lighting',
+  lightingContext: 'Warm Indoor Ballroom',
   skinNotes: '',
   companyWebsite: '',
 };

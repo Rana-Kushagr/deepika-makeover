@@ -44,8 +44,18 @@ export function PrivacyPage() {
           <p>
             Because no remote database stores form inputs on this site, you can clear any locally
             saved Prep Planner checklist directly from the Cookie &amp; Storage Policy page or your
-            browser settings. Direct contact details will be published here once added by the studio
-            owner.
+            browser settings. Coverage serves {STUDIO_CONFIG.cityArea}.{' '}
+            {STUDIO_CONFIG.emailHref && STUDIO_CONFIG.studioEmail ? (
+              <>
+                For inquiries write to{' '}
+                <a href={STUDIO_CONFIG.emailHref} className="inline-prose-link">
+                  {STUDIO_CONFIG.studioEmail}
+                </a>
+                .
+              </>
+            ) : (
+              'Direct contact details will be published here once added by the studio owner.'
+            )}
           </p>
         </section>
       </div>
@@ -199,9 +209,22 @@ export function AccessibilityPage() {
         <section className="legal-section">
           <h2>2. Reporting accessibility barriers</h2>
           <p>
-            If any control or section is difficult to operate with assistive technology or keyboard
-            navigation, direct studio contact channels will appear in the footer as soon as
-            published. Meanwhile you can review all services cleanly on the{' '}
+            {STUDIO_CONFIG.emailHref && STUDIO_CONFIG.studioEmail ? (
+              <>
+                If any control or section is difficult to operate with assistive technology or
+                keyboard navigation, write to{' '}
+                <a href={STUDIO_CONFIG.emailHref} className="inline-prose-link">
+                  {STUDIO_CONFIG.studioEmail}
+                </a>{' '}
+                or browse services cleanly on the{' '}
+              </>
+            ) : (
+              <>
+                If any control or section is difficult to operate with assistive technology or
+                keyboard navigation, direct studio contact channels will appear in the footer as soon
+                as published. Meanwhile you can review all services cleanly on the{' '}
+              </>
+            )}
             <Link to="/services" className="inline-prose-link">
               Makeup Services Directory
             </Link>

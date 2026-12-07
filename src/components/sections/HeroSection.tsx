@@ -23,8 +23,8 @@ export function HeroSection({
     <section className="hero-section" aria-labelledby="hero-heading">
       <BotanicalRoseAccent
         color="#8C6239"
-        opacity={0.07}
-        positionClass="botanical-top-right"
+        opacity={0.12}
+        positionClass="botanical-margin-right"
       />
       <div className="container hero-grid">
         <div className="hero-copy-col">
@@ -56,14 +56,27 @@ export function HeroSection({
             </div>
             <div className="hero-spec-item">
               <dt>Region</dt>
-              <dd>Studio &amp; on-location across {STUDIO_CONFIG.city} NCR</dd>
+              <dd>{STUDIO_CONFIG.cityArea}</dd>
             </div>
             <div className="hero-spec-item">
               <dt>Studio Contact</dt>
               <dd>
-                {STUDIO_CONFIG.phoneDisplay
-                  ? STUDIO_CONFIG.phoneDisplay
-                  : 'Phone & Instagram pending update'}
+                {STUDIO_CONFIG.phoneHref && STUDIO_CONFIG.studioPhone ? (
+                  <a href={STUDIO_CONFIG.phoneHref} className="hero-contact-link">
+                    {STUDIO_CONFIG.studioPhone}
+                  </a>
+                ) : STUDIO_CONFIG.instagramHref && STUDIO_CONFIG.instagramHandle ? (
+                  <a
+                    href={STUDIO_CONFIG.instagramHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero-contact-link"
+                  >
+                    {STUDIO_CONFIG.instagramHandle}
+                  </a>
+                ) : (
+                  'Phone & Instagram pending update'
+                )}
               </dd>
             </div>
           </dl>

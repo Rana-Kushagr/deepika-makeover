@@ -56,8 +56,9 @@ export function DisciplinesSection({
     <section className="section-band band-ivory" aria-labelledby="disciplines-heading">
       <BotanicalRoseAccent
         color="#6E2B3A"
-        opacity={0.06}
-        positionClass="botanical-bottom-left"
+        opacity={0.12}
+        positionClass="botanical-margin-left"
+        mirrored
       />
       <div className="container">
         <div className="section-intro-row">

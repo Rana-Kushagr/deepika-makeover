@@ -1,0 +1,58 @@
+.botanical-rose-accent {
+  position: absolute;
+  overflow-x: clip;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+.select-none {
+  user-select: none;
+}
+
+.botanical-rose-img {
+  display: block;
+  width: 170px;
+  height: auto;
+  max-width: none;
+  opacity: 0.11;
+}
+
+.botanical-rose-img.is-light {
+  mix-blend-mode: multiply;
+}
+
+.botanical-rose-img.is-dark {
+  filter: invert(1) sepia(0.45) saturate(1.25) brightness(0.92);
+  mix-blend-mode: screen;
+  opacity: 0.16;
+}
+
+.botanical-rose-img.is-mirrored {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 768px) {
+  .botanical-rose-img {
+    width: 280px;
+    opacity: 0.16;
+  }
+}
+
+@media (min-width: 1024px) {
+  .botanical-rose-img {
+    width: 350px;
+  }
+}
+
+.botanical-hairline-rule {
+  display: block;
+  width: min(180px, 48vw);
+  height: 1px;
+  background-color: var(--color-accent-brass);
+  opacity: 0.25;
+}

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { STUDIO_CONFIG } from '../../config/studio';
 import {
   AtelierCameraIcon,
+  AtelierInfoIcon,
   AtelierPhoneIcon,
   AtelierPinIcon,
 } from '../icons/AtelierIcons';
@@ -16,7 +17,7 @@ export function SiteFooter() {
           <h2 className="footer-brand-heading">{STUDIO_CONFIG.brandName}</h2>
           <p className="footer-summary">
             Bridal HD, Airbrush, Sangeet, Party, and Editorial makeup artistry in{' '}
-            {STUDIO_CONFIG.serviceArea}. Built for realistic skin texture, warm Delhi light, and
+            {STUDIO_CONFIG.cityArea}. Built for realistic skin texture, warm Delhi light, and
             calm preparation.
           </p>
 
@@ -26,7 +27,7 @@ export function SiteFooter() {
                 <AtelierPinIcon size={15} />
                 <span>Base</span>
               </dt>
-              <dd>{STUDIO_CONFIG.serviceArea}</dd>
+              <dd>{STUDIO_CONFIG.cityArea}</dd>
             </div>
 
             <div className="footer-contact-row">
@@ -35,9 +36,18 @@ export function SiteFooter() {
                 <span>Phone / WhatsApp</span>
               </dt>
               <dd>
-                {STUDIO_CONFIG.phoneHref && STUDIO_CONFIG.phoneDisplay ? (
+                {STUDIO_CONFIG.phoneHref && STUDIO_CONFIG.studioPhone ? (
                   <a href={STUDIO_CONFIG.phoneHref} className="footer-inline-link">
-                    {STUDIO_CONFIG.phoneDisplay}
+                    {STUDIO_CONFIG.studioPhone}
+                  </a>
+                ) : STUDIO_CONFIG.whatsappHref ? (
+                  <a
+                    href={STUDIO_CONFIG.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="footer-inline-link"
+                  >
+                    Message via WhatsApp
                   </a>
                 ) : (
                   <span className="footer-pending-note">
@@ -67,6 +77,20 @@ export function SiteFooter() {
                 )}
               </dd>
             </div>
+
+            {STUDIO_CONFIG.emailHref && STUDIO_CONFIG.studioEmail ? (
+              <div className="footer-contact-row">
+                <dt>
+                  <AtelierInfoIcon size={15} />
+                  <span>Email</span>
+                </dt>
+                <dd>
+                  <a href={STUDIO_CONFIG.emailHref} className="footer-inline-link">
+                    {STUDIO_CONFIG.studioEmail}
+                  </a>
+                </dd>
+              </div>
+            ) : null}
           </dl>
         </div>
 

@@ -60,7 +60,7 @@ export function ChairTimeCalculator({
             >
               {MAKEUP_DISCIPLINES.map((d) => (
                 <option key={d.id} value={d.id}>
-                  {d.label} ({d.baseMinutes} min base)
+                  {d.shortTitle} ({d.baseMinutes} min)
                 </option>
               ))}
             </select>

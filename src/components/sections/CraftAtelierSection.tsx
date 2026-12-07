@@ -14,8 +14,8 @@ export function CraftAtelierSection() {
     <section className="section-band band-espresso surface-dark" aria-labelledby="craft-heading">
       <BotanicalRoseAccent
         color="#D4AF7A"
-        opacity={0.08}
-        positionClass="botanical-top-right"
+        opacity={0.14}
+        positionClass="botanical-margin-right"
       />
       <div className="container craft-grid">
         <div className="craft-lighting-col">

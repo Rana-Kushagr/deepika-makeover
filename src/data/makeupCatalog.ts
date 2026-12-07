@@ -50,6 +50,7 @@ export const SKIN_UNDERTONES: readonly SkinUndertone[] = [
 export interface MakeupDiscipline {
   readonly id: DisciplineId;
   readonly label: string;
+  readonly shortTitle: string;
   readonly title: string;
   readonly summary: string;
   readonly finishArchitecture: string;
@@ -68,6 +69,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
   {
     id: 'bridal',
     label: 'Bridal & Wedding',
+    shortTitle: 'Bridal HD & Airbrush',
     title: 'Bridal HD & Airbrush Couture',
     summary:
       'Engineered for long Delhi pheras, tear resistance, heavy bridal textiles, and multi-angle photography without caking or grey flashback.',
@@ -97,6 +99,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
   {
     id: 'engagement',
     label: 'Engagement & Sangeet',
+    shortTitle: 'Engagement & Sangeet Glam',
     title: 'Cocktail, Roka & Sangeet Glam',
     summary:
       'High-definition dimensional eyes and luminous cheekbones built to hold up under dance floor heat, stage spotlights, and close portraits.',
@@ -126,6 +129,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
   {
     id: 'party',
     label: 'Party & Family',
+    shortTitle: 'Party, Guest & Family',
     title: 'Guest, Bridesmaid & Family Makeup',
     summary:
       'Refined, skin-authentic looks tailored to individual age, skin texture, outfit palette, and comfort level—never one heavy template on everyone.',
@@ -155,6 +159,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
   {
     id: 'editorial',
     label: 'Editorial & Shoots',
+    shortTitle: 'Editorial & Studio Shoots',
     title: 'Lookbook, Pre-Wedding & Studio Flash',
     summary:
       'Color-calibrated artistry built for crisp macro lenses, directional strobes, outdoor pre-wedding frames, and brand campaigns.',
@@ -184,6 +189,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
   {
     id: 'hair-draping',
     label: 'Hair & Draping',
+    shortTitle: 'Hair Styling & Draping',
     title: 'Sculpted Hair Architecture & Draping',
     summary:
       'Balanced hair structure and secure garment pinning built to carry heavy dupattas, matha patti, passa, and fresh floral work comfortably.',
@@ -213,6 +219,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
   {
     id: 'trials-prep',
     label: 'Trials & Consultation',
+    shortTitle: 'Pre-Bridal Trials & Prep',
     title: 'Pre-Bridal Shade Trial & Skin Consultation',
     summary:
       'A calm, methodical pre-event session to test foundation oxidation over hours, compare eye tones against your lehenga swatches, and verify comfort.',
@@ -244,6 +251,7 @@ export const MAKEUP_DISCIPLINES: readonly MakeupDiscipline[] = [
 export interface FinishMood {
   readonly id: 'bridal-velvet' | 'luminous-dew' | 'sangeet-bronze' | 'editorial-plum';
   readonly name: string;
+  readonly shortOptionLabel: string;
   readonly subtitle: string;
   readonly description: string;
   readonly panColors: readonly [string, string, string, string];
@@ -259,6 +267,7 @@ export const FINISH_MOODS: readonly FinishMood[] = [
   {
     id: 'bridal-velvet',
     name: 'Bridal Velvet',
+    shortOptionLabel: 'Bridal Velvet — Evening',
     subtitle: 'Deep rosewood, rose clay, champagne foil & kohl espresso',
     description:
       'Built for traditional pheras and crimson or ivory bridal textiles—velvet-matte lip depth paired with diffused champagne eye radiance.',
@@ -273,6 +282,7 @@ export const FINISH_MOODS: readonly FinishMood[] = [
   {
     id: 'luminous-dew',
     name: 'Luminous Dew',
+    shortOptionLabel: 'Luminous Dew — Daylight',
     subtitle: 'Petal clay, ivory pearl & translucent skin sheen',
     description:
       'Breathable glass-skin finish with micro-milled pearl highlights—keeps skin texture natural for daytime roka and intimate portraits.',
@@ -287,6 +297,7 @@ export const FINISH_MOODS: readonly FinishMood[] = [
   {
     id: 'sangeet-bronze',
     name: 'Sangeet Bronze',
+    shortOptionLabel: 'Sangeet Bronze — Warm Lights',
     subtitle: 'Spiced copper, burnished brass & warm espresso kohl',
     description:
       'Warm metallic depth and high-adhesion bronze lids formulated to resist stage spotlights and movement.',
@@ -301,6 +312,7 @@ export const FINISH_MOODS: readonly FinishMood[] = [
   {
     id: 'editorial-plum',
     name: 'Editorial Plum',
+    shortOptionLabel: 'Editorial Plum — Flash/Shoot',
     subtitle: 'Mulberry wine, terracotta blush & crisp charcoal definition',
     description:
       'High-contrast editorial tonalities with crisp negative space and colour-true pigment saturation under studio flash.',

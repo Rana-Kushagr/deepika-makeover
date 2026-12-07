@@ -6,7 +6,8 @@ import {
   SKIN_UNDERTONES,
 } from '../../data/makeupCatalog';
 import type { DisciplineId, FinishMood, UndertoneId } from '../../data/makeupCatalog';
-import { STUDIO_CONFIG, sanitizeContactHref } from '../../config/studio';
+import { STUDIO_CONFIG, buildWhatsappHref } from '../../config/studio';
+import { BotanicalRoseAccent } from '../decorative/BotanicalRoseAccent';
 import { calculateChairTime } from '../../lib/chairTime';
 import {
   INITIAL_BOOKING_INPUT,
@@ -219,18 +220,22 @@ export function BookingBriefSection({
   };
 
   const prefilledWhatsappHref =
-    STUDIO_CONFIG.whatsappHref && generatedBriefText
-      ? sanitizeContactHref(
-          `${STUDIO_CONFIG.whatsappHref}?text=${encodeURIComponent(generatedBriefText)}`,
-        )
+    generatedBriefText
+      ? buildWhatsappHref(STUDIO_CONFIG.whatsappNumber, generatedBriefText)
       : null;
 
   return (
     <section
       id="booking-brief"
-      className="section-band"
+      className="section-band band-silk"
       aria-labelledby={`${formId}-heading`}
     >
+      <BotanicalRoseAccent
+        color="#8C6239"
+        opacity={0.12}
+        positionClass="botanical-margin-left"
+        mirrored
+      />
       <div className="container booking-grid">
         <div className="booking-intro-col">
           <p className="eyebrow">Consultation Preparation</p>
@@ -501,7 +506,7 @@ export function BookingBriefSection({
                   >
                     {MAKEUP_DISCIPLINES.map((d) => (
                       <option key={d.id} value={d.id}>
-                        {d.label} — {d.title}
+                        {d.shortTitle}
                       </option>
                     ))}
                   </select>
@@ -520,7 +525,7 @@ export function BookingBriefSection({
                   >
                     {FINISH_MOODS.map((m) => (
                       <option key={m.id} value={m.id}>
-                        {m.name} ({m.bestFor})
+                        {m.shortOptionLabel}
                       </option>
                     ))}
                   </select>
@@ -558,17 +563,17 @@ export function BookingBriefSection({
                     value={effectiveInput.lightingContext}
                     onChange={(e) => updateField('lightingContext', e.target.value)}
                   >
-                    <option value="Daylight outdoor / open mandap">
-                      Daylight outdoor / open mandap
+                    <option value="Daylight / Outdoor">
+                      Daylight / Outdoor
                     </option>
-                    <option value="Evening ballroom / warm indoor lighting">
-                      Evening ballroom / warm indoor lighting
+                    <option value="Warm Indoor Ballroom">
+                      Warm Indoor Ballroom
                     </option>
-                    <option value="Studio flash / campaign camera rig">
-                      Studio flash / campaign camera rig
+                    <option value="Studio Flash / Video">
+                      Studio Flash / Video
                     </option>
-                    <option value="Both daylight ceremony and evening reception">
-                      Both daylight ceremony and evening reception
+                    <option value="Daylight + Evening Events">
+                      Daylight + Evening Events
                     </option>
                   </select>
                 </div>

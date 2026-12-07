@@ -1,15 +1,15 @@
 # Deepika Makeover
 
-> Makeup and bridal beauty atelier in Delhi, India.
+> Makeup and bridal beauty atelier in Delhi NCR, India.
 
 ## Overview
-Deepika Makeover offers bridal, engagement, sangeet, party, editorial, hair styling, draping, and pre-event trial makeup services across Delhi NCR.
+Deepika Makeover offers bridal HD, airbrush, engagement, sangeet, party, editorial, hair styling, draping, and pre-event trial makeup services across Delhi NCR.
 
 ## Core Pages
-- [Atelier Home](https://rana-kushagr.github.io/deepika-makeover/): Interactive shade and undertone preview, discipline specifications, multi-look chair time calculator, pre-event prep planner, and look plan message builder.
-- [Services Directory](https://rana-kushagr.github.io/deepika-makeover/services): Complete directory of makeup disciplines, skin preparation protocols, and session timings.
-- [Plan Your Look](https://rana-kushagr.github.io/deepika-makeover/booking): Structured consultation message generator with copy and download support.
-- [Policies](https://rana-kushagr.github.io/deepika-makeover/privacy): Privacy, Terms, Cookie & Local Storage, and WCAG 2.2 AA Accessibility statements.
+- [Atelier Home](https://deepikamakeover.com/): Interactive 2D makeup vanity and skin undertone preview, discipline specifications, multi-look chair time calculator, pre-event prep planner, and look plan message builder.
+- [Services Directory](https://deepikamakeover.com/services): Complete directory of makeup disciplines, skin preparation protocols, and session timings.
+- [Plan Your Look](https://deepikamakeover.com/booking): Structured consultation message generator with copy, download, and WhatsApp support when configured.
+- [Policies](https://deepikamakeover.com/privacy): Privacy, Terms, Cookie & Local Storage, and WCAG 2.2 AA Accessibility statements.
 
 ## Contact Status
-Direct studio phone, WhatsApp, and Instagram links are configured centrally and marked pending where not yet published by the studio owner.
+Direct studio phone, WhatsApp, Instagram, and email settings are centralized in `src/config/studio.ts` and displayed once populated by the studio owner.
