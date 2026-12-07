@@ -1,36 +1,35 @@
 :root {
-  /* Multi-tone Atelier Surface System */
-  --color-canvas: #fbf9f5;
+  /* Editorial Atelier Solid Surface System */
+  --color-canvas: #faf6f2;
   --color-surface: #ffffff;
-  --color-surface-ivory: #f4f0ea;
-  --color-surface-sand: #eae2d6;
-  --color-surface-sage: #eef2ec;
-  --color-surface-ink: #2a2421;
-  --color-surface-plum: #382328;
+  --color-surface-ivory: #f2eae3;
+  --color-surface-sand: #eae0d7;
+  --color-surface-ink: #23191b;
+  --color-surface-plum: #2e1e22;
 
   /* Text Hierarchy (WCAG 2.2 AA/AAA verified pairings) */
-  --color-text-primary: #2a2421;
-  --color-text-secondary: #574d47;
-  --color-text-muted: #695d56;
-  --color-text-on-dark: #fbf9f5;
-  --color-text-muted-on-dark: #d9cebf;
-  --color-text-gold-on-dark: #e2cca8;
+  --color-text-primary: #23191b;
+  --color-text-secondary: #544548;
+  --color-text-muted: #69595b;
+  --color-text-on-dark: #faf6f2;
+  --color-text-muted-on-dark: #ddd2c9;
+  --color-text-gold-on-dark: #d4af7a;
 
-  /* Brand & Semantic Accents */
-  --color-primary: #843e31;
-  --color-primary-hover: #6b2f24;
-  --color-primary-pressed: #54231a;
-  --color-on-primary: #fbf9f5;
-  --color-primary-subtle: #f6e9e6;
+  /* Deep Rosewood Primary & Antique Bronze Secondary Accents */
+  --color-primary: #6e2b3a;
+  --color-primary-hover: #56202d;
+  --color-primary-pressed: #411721;
+  --color-on-primary: #ffffff;
+  --color-primary-subtle: #f6ecee;
 
-  --color-accent-terracotta: #9e4f40;
-  --color-accent-brass: #8c734b;
+  --color-accent-terracotta: #8c6239;
+  --color-accent-brass: #8c6239;
   --color-accent-sage: #3b5241;
 
-  /* Structural Borders */
-  --color-border: #ddd3c6;
-  --color-border-strong: #b5a695;
-  --color-border-dark: #4a3e39;
+  /* 1px Hairline Structural Borders */
+  --color-border: #e3d7ce;
+  --color-border-strong: #c7b6aa;
+  --color-border-dark: #433236;
 
   /* Semantic Status Tokens */
   --color-success: #237448;
@@ -43,8 +42,8 @@
   --color-info-subtle: #e9f1fb;
 
   /* Focus Ring */
-  --color-focus-ring: #843e31;
-  --color-focus-ring-dark: #e2cca8;
+  --color-focus-ring: #6e2b3a;
+  --color-focus-ring-dark: #d4af7a;
 
   /* Typography */
   --font-display: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
@@ -62,13 +61,13 @@
   --text-xl: 1.25rem;
   --text-xl-lh: 1.75rem;
   --text-2xl: 1.625rem;
-  --text-2xl-lh: 2.125rem;
+  --text-2xl-lh: 2.05rem;
   --text-3xl: clamp(1.875rem, 1.45rem + 1.4vw, 2.5rem);
   --text-3xl-lh: 1.15;
   --text-4xl: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
-  --text-4xl-lh: 1.08;
+  --text-4xl-lh: 1.1;
   --text-5xl: clamp(2.125rem, 1.55rem + 2.8vw, 4rem);
-  --text-5xl-lh: 1.04;
+  --text-5xl-lh: 1.08;
 
   /* 4px Spacing Scale */
   --space-1: 0.25rem;
@@ -92,16 +91,16 @@
   --radius-pill: 999px;
 
   /* Restrained Elevation */
-  --shadow-subtle: 0 1px 2px rgba(42, 36, 33, 0.06);
-  --shadow-elevated: 0 12px 32px -12px rgba(42, 36, 33, 0.16);
-  --shadow-stage: 0 24px 48px -20px rgba(42, 36, 33, 0.22);
+  --shadow-subtle: 0 1px 2px rgba(35, 25, 27, 0.05);
+  --shadow-elevated: 0 12px 32px -12px rgba(35, 25, 27, 0.14);
+  --shadow-stage: 0 20px 44px -20px rgba(35, 25, 27, 0.18);
 
   /* Layout Constraints */
   --container-max: 78rem;
   --measure-prose: 64ch;
 
-  /* Motion */
-  --duration-fast: 150ms;
+  /* Motion (180-220ms ease-out) */
+  --duration-fast: 180ms;
   --duration-normal: 220ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }

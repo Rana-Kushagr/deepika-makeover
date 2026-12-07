@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { MAKEUP_DISCIPLINES } from '../../data/makeupCatalog';
 import type { DisciplineId } from '../../data/makeupCatalog';
 import { ChairTimeCalculator } from '../calculator/ChairTimeCalculator';
+import { BotanicalRoseAccent } from '../decorative/BotanicalRoseAccent';
 import { AtelierArrowIcon, AtelierCheckIcon } from '../icons/AtelierIcons';
 import './DisciplinesSection.css';
 
@@ -53,6 +54,11 @@ export function DisciplinesSection({
 
   return (
     <section className="section-band band-ivory" aria-labelledby="disciplines-heading">
+      <BotanicalRoseAccent
+        color="#6E2B3A"
+        opacity={0.06}
+        positionClass="botanical-bottom-left"
+      />
       <div className="container">
         <div className="section-intro-row">
           <div>
@@ -149,7 +155,7 @@ export function DisciplinesSection({
 
           <aside className="discipline-ledger-col" aria-label="Session specifications and palette">
             <div className="swatch-study-card">
-              <p className="swatch-study-label">Signature Color Harmony</p>
+              <p className="swatch-study-label">Signature color harmony</p>
               <ul className="swatch-strip">
                 {activeDiscipline.paletteSwatches.map((swatch) => (
                   <li key={swatch.name} className="swatch-chip-item">

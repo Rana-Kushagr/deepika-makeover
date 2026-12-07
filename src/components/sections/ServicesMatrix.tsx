@@ -22,11 +22,11 @@ export function ServicesMatrix() {
               <tr>
                 <th scope="col">Discipline</th>
                 <th scope="col" className="col-window">
-                  Session Window
+                  Session window
                 </th>
-                <th scope="col">Trial Policy</th>
-                <th scope="col">Delhi NCR Travel</th>
-                <th scope="col">Touch-Up Support</th>
+                <th scope="col">Trial policy</th>
+                <th scope="col">Delhi NCR travel</th>
+                <th scope="col">Touch-up support</th>
                 <th scope="col" className="col-action">
                   Select
                 </th>

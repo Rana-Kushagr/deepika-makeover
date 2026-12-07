@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import type { FinishMood, UndertoneId } from '../../data/makeupCatalog';
 import { STUDIO_CONFIG } from '../../config/studio';
+import { BotanicalRoseAccent } from '../decorative/BotanicalRoseAccent';
 import { AtelierArrowIcon } from '../icons/AtelierIcons';
-import { UndertoneShadePreview } from '../palette/UndertoneShadePreview';
+import { HeroPaletteStudy } from '../palette/HeroPaletteStudy';
 import './HeroSection.css';
 
 interface HeroSectionProps {
@@ -20,6 +21,11 @@ export function HeroSection({
 }: HeroSectionProps) {
   return (
     <section className="hero-section" aria-labelledby="hero-heading">
+      <BotanicalRoseAccent
+        color="#8C6239"
+        opacity={0.07}
+        positionClass="botanical-top-right"
+      />
       <div className="container hero-grid">
         <div className="hero-copy-col">
           <p className="eyebrow">{STUDIO_CONFIG.city} NCR · Makeup &amp; Bridal Atelier</p>
@@ -64,7 +70,7 @@ export function HeroSection({
         </div>
 
         <div className="hero-stage-col">
-          <UndertoneShadePreview
+          <HeroPaletteStudy
             selectedMood={selectedMood}
             onSelectMood={onSelectMood}
             selectedUndertoneId={selectedUndertoneId}

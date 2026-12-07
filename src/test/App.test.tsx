@@ -35,12 +35,13 @@ describe('Deepika Makeover web application', () => {
     expect(screen.getByText('Dermatologist-Tested Pro Kits')).toBeInTheDocument();
     expect(screen.getByText('On-Venue Travel Across Delhi NCR')).toBeInTheDocument();
 
-    // Undertone & Shade Preview interactions (no WebGL badge)
+    // 2D SVG Makeup Vanity & Undertone Preview interactions (no WebGL badge)
     expect(screen.queryByText(/webgl unavailable/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /interactive 2d makeup vanity/i })).toBeInTheDocument();
     const richCaramelBtn = screen.getByRole('button', { name: /rich caramel/i });
     await user.click(richCaramelBtn);
     expect(richCaramelBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/deeper caramel warmth glows/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rich Caramel \(#8D593E\)/i)).toBeInTheDocument();
 
     const luminousButton = screen.getByRole('button', { name: /luminous dew/i });
     await user.click(luminousButton);

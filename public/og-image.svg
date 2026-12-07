@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#fbf9f5" />
-  <rect x="44" y="44" width="1112" height="542" fill="#f4f0ea" stroke="#8c734b" stroke-width="2" />
-  <rect x="680" y="44" width="476" height="542" fill="#2a2421" />
-  <circle cx="918" cy="315" r="142" fill="#382328" stroke="#e2cca8" stroke-width="2" />
-  <circle cx="918" cy="315" r="98" fill="#843e31" stroke="#e2cca8" stroke-width="1.5" />
-  <circle cx="918" cy="315" r="46" fill="#e2cca8" opacity="0.22" />
-  <text x="96" y="160" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="4" fill="#843e31">DELHI NCR · MAKEUP ATELIER</text>
-  <text x="96" y="275" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="600" fill="#2a2421">Deepika</text>
-  <text x="96" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-style="italic" font-weight="500" fill="#843e31">Makeover</text>
-  <text x="96" y="442" font-family="Inter, Arial, sans-serif" font-size="26" fill="#574d47">Bridal, Engagement, Party &amp; Editorial Makeup</text>
-  <text x="96" y="484" font-family="Inter, Arial, sans-serif" font-size="22" fill="#695d56">Skin-first finish · Delhi weather wear · Pre-event briefs</text>
+  <rect width="1200" height="630" fill="#faf6f2" />
+  <rect x="44" y="44" width="1112" height="542" fill="#f2eae3" stroke="#8c6239" stroke-width="2" />
+  <rect x="680" y="44" width="476" height="542" fill="#23191b" />
+  <circle cx="918" cy="315" r="142" fill="#2e1e22" stroke="#d4af7a" stroke-width="2" />
+  <circle cx="918" cy="315" r="98" fill="#6e2b3a" stroke="#d4af7a" stroke-width="1.5" />
+  <circle cx="918" cy="315" r="46" fill="#d4af7a" opacity="0.22" />
+  <text x="96" y="160" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing="4" fill="#8c6239">DELHI NCR · MAKEUP ATELIER</text>
+  <text x="96" y="275" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-weight="600" fill="#23191b">Deepika</text>
+  <text x="96" y="360" font-family="Georgia, 'Times New Roman', serif" font-size="78" font-style="italic" font-weight="500" fill="#6e2b3a">Makeover</text>
+  <text x="96" y="442" font-family="Inter, Arial, sans-serif" font-size="26" fill="#544548">Bridal, Engagement, Party &amp; Editorial Makeup</text>
+  <text x="96" y="484" font-family="Inter, Arial, sans-serif" font-size="22" fill="#69595b">Skin-first finish · Delhi light calibration · Plan Your Look</text>
 </svg>

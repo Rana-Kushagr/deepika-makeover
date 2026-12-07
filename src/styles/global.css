@@ -105,13 +105,21 @@ a {
 }
 
 .section-band {
+  position: relative;
+  overflow: hidden;
   padding-block: var(--space-12);
+  scroll-margin-top: 84px;
 }
 
 @media (min-width: 1024px) {
   .section-band {
     padding-block: var(--space-20);
   }
+}
+
+.section-band > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .band-ivory {
@@ -123,11 +131,55 @@ a {
 .band-espresso {
   background-color: var(--color-surface-ink);
   color: var(--color-text-on-dark);
+  border-top: 1px solid var(--color-border-dark);
+  border-bottom: 1px solid var(--color-border-dark);
 }
 
 .band-mulberry {
   background-color: var(--color-surface-plum);
   color: var(--color-text-on-dark);
+}
+
+/* Botanical Watermark Placement (non-interactive, mobile-safe) */
+.botanical-watermark {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.botanical-watermark-svg {
+  width: 165px;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .botanical-watermark-svg {
+    width: 260px;
+  }
+}
+
+.botanical-top-right {
+  top: -18px;
+  right: -28px;
+}
+
+.botanical-bottom-left {
+  bottom: -20px;
+  left: -28px;
+  transform: rotate(165deg);
+}
+
+@media (min-width: 768px) {
+  .botanical-top-right {
+    top: -10px;
+    right: -12px;
+  }
+
+  .botanical-bottom-left {
+    bottom: -14px;
+    left: -14px;
+  }
 }
 
 /* Button Hierarchy (Semantic: primary, secondary, quiet text link) */

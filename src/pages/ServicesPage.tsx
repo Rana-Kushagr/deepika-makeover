@@ -118,19 +118,19 @@ export function ServicesPage() {
               <aside className="service-dossier-side">
                 <dl className="dossier-specs">
                   <div>
-                    <dt>Session Window</dt>
+                    <dt>Session window</dt>
                     <dd className="tabular-nums">{item.sessionWindow}</dd>
                   </div>
                   <div>
-                    <dt>Trial Policy</dt>
+                    <dt>Trial policy</dt>
                     <dd>{item.trialPolicy}</dd>
                   </div>
                   <div>
-                    <dt>Travel Scope</dt>
+                    <dt>Travel scope</dt>
                     <dd>{item.travelScope}</dd>
                   </div>
                   <div>
-                    <dt>Touch-Up Kit</dt>
+                    <dt>Touch-up kit</dt>
                     <dd>{item.touchUpIncluded}</dd>
                   </div>
                 </dl>

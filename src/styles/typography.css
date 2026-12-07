@@ -26,18 +26,18 @@ h3,
 .font-display {
   font-family: var(--font-display);
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: inherit;
 }
 
 h1 {
   font-size: var(--text-5xl);
-  line-height: var(--text-5xl-lh);
+  line-height: 1.08;
 }
 
 h2 {
   font-size: var(--text-3xl);
-  line-height: var(--text-3xl-lh);
+  line-height: 1.15;
 }
 
 h3 {
@@ -57,12 +57,13 @@ h4 {
   font-weight: 500;
 }
 
+/* Short section eyebrows only: uppercase + 0.12em tracking */
 .eyebrow {
   font-family: var(--font-sans);
-  font-size: var(--text-xs);
-  line-height: var(--text-xs-lh);
+  font-size: 0.75rem;
+  line-height: 1.125rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--color-accent-terracotta);
 }

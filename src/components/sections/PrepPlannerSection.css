@@ -1,3 +1,8 @@
+.prep-planner-band {
+  background-color: var(--color-canvas);
+  border-bottom: 1px solid var(--color-border);
+}
+
 .prep-planner-header {
   display: grid;
   grid-template-columns: 1fr;
@@ -149,8 +154,6 @@
 .prep-window-label {
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-primary);
 }
 

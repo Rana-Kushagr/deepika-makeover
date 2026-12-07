@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Deepika Makeover monogram">
-  <rect width="64" height="64" rx="12" fill="#2a2421" />
-  <rect x="5" y="5" width="54" height="54" rx="8" fill="none" stroke="#8c734b" stroke-width="1.5" />
-  <circle cx="32" cy="32" r="19" fill="none" stroke="#843e31" stroke-width="1.5" />
+  <rect width="64" height="64" rx="12" fill="#23191b" />
+  <rect x="5" y="5" width="54" height="54" rx="8" fill="none" stroke="#8c6239" stroke-width="1.5" />
+  <circle cx="32" cy="32" r="19" fill="none" stroke="#6e2b3a" stroke-width="1.5" />
   <text
     x="32"
     y="39"
@@ -9,7 +9,7 @@
     font-family="Georgia, 'Times New Roman', serif"
     font-size="22"
     font-weight="600"
-    fill="#fbf9f5"
+    fill="#faf6f2"
     letter-spacing="1"
   >DM</text>
 </svg>

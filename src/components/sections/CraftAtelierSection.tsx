@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { HYGIENE_STANDARDS, LIGHTING_PROFILES } from '../../data/makeupCatalog';
 import type { LightingProfile } from '../../data/makeupCatalog';
+import { BotanicalRoseAccent } from '../decorative/BotanicalRoseAccent';
 import { AtelierShieldIcon, AtelierSparkleIcon } from '../icons/AtelierIcons';
 import './CraftAtelierSection.css';
 
@@ -11,6 +12,11 @@ export function CraftAtelierSection() {
 
   return (
     <section className="section-band band-espresso surface-dark" aria-labelledby="craft-heading">
+      <BotanicalRoseAccent
+        color="#D4AF7A"
+        opacity={0.08}
+        positionClass="botanical-top-right"
+      />
       <div className="container craft-grid">
         <div className="craft-lighting-col">
           <p className="eyebrow eyebrow-on-dark">Craft &amp; Finish Calibration</p>

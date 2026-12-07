@@ -1,8 +1,19 @@
 .hero-section {
+  position: relative;
+  overflow: hidden;
   padding-top: var(--space-6);
   padding-bottom: var(--space-10);
-  background: linear-gradient(180deg, var(--color-canvas) 0%, var(--color-surface-ivory) 100%);
+  background-color: var(--color-canvas);
   border-bottom: 1px solid var(--color-border);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
 }
 
 @media (min-width: 768px) {
@@ -17,13 +28,6 @@
     padding-top: var(--space-12);
     padding-bottom: var(--space-16);
   }
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
-  align-items: start;
 }
 
 @media (min-width: 980px) {
@@ -112,8 +116,6 @@
 .hero-spec-item dt {
   font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-accent-terracotta);
 }
 
